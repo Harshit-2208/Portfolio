@@ -1,0 +1,8 @@
+# Non-runtime files excluded from Vercel static deployment
+github-kit/
+tests/
+scripts/
+.github/
+package.json
+.DS_Store
+assets/.DS_Store

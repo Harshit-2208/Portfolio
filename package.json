@@ -1,0 +1,13 @@
+{
+  "name": "harshit-kandpal-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static pixel-art developer portfolio with Recruiter view, single data source, and zero-dependency Node tests.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check:fill": "node scripts/check-fills.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

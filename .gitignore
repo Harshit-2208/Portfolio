@@ -1,0 +1,9 @@
+# Legacy 3D model artifacts excluded from deployment
+gojo_hollow_purple.glb
+gojo_model.js
+gojo_satoru.glb
+animate_gojo_hollow_purple.py
+
+# OS & editor files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="48" viewBox="0 0 256 48" shape-rendering="crispEdges">
+  <!-- Original 4-frame 64x48 horizontal sprite strip: Builder Cart (frames 0..3) -->
+  <!-- Frame 0 -->
+  <g transform="translate(0,0)">
+    <rect x="14" y="42" width="36" height="3" fill="rgba(34,41,36,0.28)"/>
+    <rect x="18" y="16" width="10" height="8" fill="#5aa83c" stroke="#222924" stroke-width="2"/>
+    <rect x="28" y="14" width="10" height="10" fill="#ffd84d" stroke="#222924" stroke-width="2"/>
+    <rect x="36" y="18" width="8" height="6" fill="#38bdf8" stroke="#222924" stroke-width="2"/>
+    <rect x="14" y="22" width="36" height="12" fill="#7d491c" stroke="#222924" stroke-width="2"/>
+    <rect x="16" y="25" width="32" height="3" fill="#b87634"/>
+    <rect x="18" y="34" width="9" height="10" fill="#222924"/>
+    <rect x="21" y="37" width="3" height="4" fill="#d99b52"/>
+    <rect x="37" y="34" width="9" height="10" fill="#222924"/>
+    <rect x="40" y="37" width="3" height="4" fill="#d99b52"/>
+  </g>
+  <!-- Frame 1 -->
+  <g transform="translate(64,0)">
+    <rect x="14" y="42" width="36" height="3" fill="rgba(34,41,36,0.28)"/>
+    <rect x="18" y="15" width="10" height="8" fill="#5aa83c" stroke="#222924" stroke-width="2"/>
+    <rect x="28" y="13" width="10" height="10" fill="#ffd84d" stroke="#222924" stroke-width="2"/>
+    <rect x="36" y="17" width="8" height="6" fill="#38bdf8" stroke="#222924" stroke-width="2"/>
+    <rect x="14" y="21" width="36" height="12" fill="#7d491c" stroke="#222924" stroke-width="2"/>
+    <rect x="16" y="24" width="32" height="3" fill="#b87634"/>
+    <rect x="18" y="34" width="9" height="10" fill="#222924"/>
+    <rect x="20" y="36" width="3" height="3" fill="#ffd84d"/>
+    <rect x="37" y="34" width="9" height="10" fill="#222924"/>
+    <rect x="39" y="36" width="3" height="3" fill="#ffd84d"/>
+  </g>
+  <!-- Frame 2 -->
+  <g transform="translate(128,0)">
+    <rect x="14" y="42" width="36" height="3" fill="rgba(34,41,36,0.28)"/>
+    <rect x="18" y="16" width="10" height="8" fill="#5aa83c" stroke="#222924" stroke-width="2"/>
+    <rect x="28" y="14" width="10" height="10" fill="#ffd84d" stroke="#222924" stroke-width="2"/>
+    <rect x="36" y="18" width="8" height="6" fill="#38bdf8" stroke="#222924" stroke-width="2"/>
+    <rect x="14" y="22" width="36" height="12" fill="#7d491c" stroke="#222924" stroke-width="2"/>
+    <rect x="16" y="25" width="32" height="3" fill="#b87634"/>
+    <rect x="18" y="34" width="9" height="10" fill="#222924"/>
+    <rect x="22" y="38" width="3" height="3" fill="#d99b52"/>
+    <rect x="37" y="34" width="9" height="10" fill="#222924"/>
+    <rect x="41" y="38" width="3" height="3" fill="#d99b52"/>
+  </g>
+  <!-- Frame 3 -->
+  <g transform="translate(192,0)">
+    <rect x="14" y="42" width="36" height="3" fill="rgba(34,41,36,0.28)"/>
+    <rect x="18" y="17" width="10" height="8" fill="#5aa83c" stroke="#222924" stroke-width="2"/>
+    <rect x="28" y="15" width="10" height="10" fill="#ffd84d" stroke="#222924" stroke-width="2"/>
+    <rect x="36" y="19" width="8" height="6" fill="#38bdf8" stroke="#222924" stroke-width="2"/>
+    <rect x="14" y="23" width="36" height="12" fill="#7d491c" stroke="#222924" stroke-width="2"/>
+    <rect x="16" y="26" width="32" height="3" fill="#b87634"/>
+    <rect x="18" y="34" width="9" height="10" fill="#222924"/>
+    <rect x="21" y="36" width="3" height="4" fill="#ffd84d"/>
+    <rect x="37" y="34" width="9" height="10" fill="#222924"/>
+    <rect x="40" y="36" width="3" height="4" fill="#ffd84d"/>
+  </g>
+</svg>
