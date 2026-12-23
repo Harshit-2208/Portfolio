@@ -334,72 +334,234 @@
     }
 
     /* -----------------------------------------------------------------------
-       PATROL STRIP ABOVE #opensource (76px tall, integer scale, night mode only)
+       PATROL STRIP ABOVE #opensource (112px tall + Allied Repair Center Bay)
+       Furnaceheart patrols left/right & docks inside the Repair Center for welding
        ----------------------------------------------------------------------- */
     function renderPatrolStrip(ctx, opts) {
-        const { W, H, time, reducedMotion, img, mechX, mechDir, mechImg, mechFrames, mechFps } = opts;
+        const {
+            W, H, time, reducedMotion, img, mechX, mechImg, mechFrames, mechFps,
+            isRepairing, hullPct
+        } = opts;
+        ctx.imageSmoothingEnabled = false;
         const px = (x, y, w, h, c) => {
             ctx.fillStyle = c;
             ctx.fillRect(Math.floor(x), Math.floor(y), Math.ceil(w), Math.ceil(h));
         };
 
-        // Dark cyberpunk night backdrop
-        px(0, 0, W, H, '#12173d');
-        px(0, 0, W, 38, '#1b204d');
+        const bayW = Math.min(208, Math.max(156, Math.floor(W * 0.24)));
+        const bayX = Math.floor((W - bayW) / 2);
+        const bayRight = bayX + bayW;
+        const bayCenter = Math.floor(W / 2);
+        const sidewalkY = H - 56;
+        const roadY = H - 36;
+        const f12 = reducedMotion ? 0 : Math.floor(time * 12);
+        const hull = typeof hullPct === 'number' ? hullPct : 100;
 
         const useTiles = ASSET_LICENSE_CONFIRMED && Boolean(img);
         if (useTiles) {
-            // Tile sidewalk (1x = 32px) + wet asphalt (2x = 32px) + lamps & neon signs (1x)
+            px(0, 0, W, sidewalkY, '#090d18');
             for (let x = 0; x < W + 64; x += 32) {
-                drawNamedTile(ctx, img, 'sidewalk_clean', x, 24, 1);
-                drawNamedTile(ctx, img, 'road_asphalt', x, 46, 2);
+                drawNamedTile(ctx, img, 'sidewalk_clean', x, sidewalkY, 1);
+                drawNamedTile(ctx, img, 'road_asphalt', x, roadY, 2);
             }
             const propStep = 192;
             const flicker = reducedMotion || Math.sin(time * 8.1) > -0.78;
             for (let x = 24; x < W + propStep; x += propStep) {
-                drawNamedTile(ctx, img, 'manhole_closed', x + 48, 52, 1);
-                drawNamedTile(ctx, img, 'lamp_red', x, 10, 1);
-                drawLampHalo(ctx, x + 16, 16, 26, 'rgba(255, 100, 100, 0.28)');
-                drawNamedTile(ctx, img, 'lamp_green', x + 104, 8, 1);
-                drawLampHalo(ctx, x + 110, 14, 24, 'rgba(193, 217, 242, 0.25)');
-                if (flicker) drawNamedTile(ctx, img, 'sign_kanji', x + 132, 12, 1);
+                if (x + 32 > bayX - 18 && x < bayRight + 18) continue;
+                drawNamedTile(ctx, img, 'manhole_closed', x + 48, roadY + 6, 1);
+                drawNamedTile(ctx, img, 'lamp_red', x, sidewalkY - 14, 1);
+                drawLampHalo(ctx, x + 16, sidewalkY - 8, 26, 'rgba(255, 100, 100, 0.28)');
+                drawNamedTile(ctx, img, 'lamp_green', x + 104, sidewalkY - 16, 1);
+                drawLampHalo(ctx, x + 110, sidewalkY - 10, 24, 'rgba(193, 217, 242, 0.25)');
+                if (flicker) drawNamedTile(ctx, img, 'sign_kanji', x + 132, sidewalkY - 12, 1);
             }
         } else {
-            // Palette-only warfront patrol tarmac (ASSET_LICENSE_CONFIRMED === false)
-            px(0, 0, W, H, '#101417');
-            px(0, 30, W, 16, '#3b3e32');
-            px(0, 30, W, 2, '#6c705d');
-            px(0, 46, W, 30, '#14191e');
+            // Warfront night patrol tarmac (original pixel art — zero unlicensed tiles)
+            px(0, 0, W, sidewalkY, '#0a0f18');
+            px(0, sidewalkY, W, 20, '#303633');
+            px(0, sidewalkY, W, 2, '#5c6662');
+            px(0, roadY, W, H - roadY, '#121821');
+            // Dashed tactical yellow road markings (leave clean apron in front of Repair Center)
             for (let x = 16; x < W; x += 56) {
-                px(x, 60, 22, 3, '#f5b82e');
+                if (x + 22 > bayX + 14 && x < bayRight - 14) continue;
+                px(x, roadY + 16, 22, 3, '#f5b82e');
             }
+            // Street lamps along patrol road (kept clear of the central Repair Center garage)
             for (let x = 36; x < W; x += 180) {
-                px(x, 10, 3, 26, '#4a4d3f');
-                px(x - 5, 8, 13, 4, '#c2410c');
-                drawLampHalo(ctx, x + 1, 14, 24, 'rgba(245, 184, 46, 0.25)');
-                px(x + 92, 12, 3, 24, '#33556b');
-                px(x + 88, 10, 11, 3, '#9ec5db');
-                drawLampHalo(ctx, x + 93, 14, 22, 'rgba(158, 197, 219, 0.22)');
+                if (x < bayX - 24 || x > bayRight + 24) {
+                    px(x, sidewalkY - 22, 3, 28, '#4a4d3f');
+                    px(x - 5, sidewalkY - 24, 13, 4, '#c2410c');
+                    drawLampHalo(ctx, x + 1, sidewalkY - 18, 24, 'rgba(245, 184, 46, 0.24)');
+                }
+                const lx2 = x + 92;
+                if (lx2 < bayX - 24 || lx2 > bayRight + 24) {
+                    px(lx2, sidewalkY - 20, 3, 26, '#33556b');
+                    px(lx2 - 4, sidewalkY - 22, 11, 3, '#9ec5db');
+                    drawLampHalo(ctx, lx2 + 1, sidewalkY - 16, 22, 'rgba(54, 173, 217, 0.22)');
+                }
             }
         }
 
-        // Furnaceheart Patrol Sprite (exact 1:1 native 50x58 integer draw — zero fractional scale!)
+        // =====================================================================
+        // ALLIED MECH REPAIR CENTER GARAGE & GANTRY (Center of Sector 03 Strip)
+        // =====================================================================
+        const wingW = 30;
+        const archX = bayX + wingW;
+        const archW = bayW - wingW * 2;
+        const roofY = 8;
+        const baseY = roadY + 12;
+
+        // Twin roof comms antennae + blinking hazard beacons
+        const beaconOn = (f12 % 12) < 5;
+        px(bayX + 12, 0, 2, roofY + 2, '#2647AA');
+        px(bayRight - 14, 0, 2, roofY + 2, '#2647AA');
+        px(bayX + 11, 1, 4, 3, isRepairing ? '#4ade80' : (beaconOn ? '#ef4444' : '#5e1717'));
+        px(bayRight - 15, 1, 4, 3, isRepairing ? '#4ade80' : (beaconOn ? '#36ADD9' : '#153a54'));
+
+        // Main armored hangar shell & dark recessed service bay interior
+        px(bayX - 2, roofY + 12, bayW + 4, baseY - roofY - 12, '#000102');
+        px(bayX, roofY + 14, wingW, baseY - roofY - 16, '#102156');
+        px(bayRight - wingW, roofY + 14, wingW, baseY - roofY - 16, '#102156');
+        // Vertical armor trim ribs & coolant canisters on left/right service wings
+        px(bayX + 2, roofY + 16, 3, baseY - roofY - 22, '#2647AA');
+        px(bayRight - 5, roofY + 16, 3, baseY - roofY - 22, '#2647AA');
+        px(bayX + 10, roofY + 34, 12, 24, '#071029');
+        px(bayX + 12, roofY + 36, 8, 20, '#BB6C62'); // Molten reserve fuel cell
+        px(bayX + 13, roofY + 38, 2, 16, '#e08e79');
+        px(bayRight - 22, roofY + 34, 12, 24, '#071029');
+        px(bayRight - 20, roofY + 36, 8, 20, '#36ADD9'); // Cryo-coolant cell
+        px(bayRight - 19, roofY + 38, 2, 16, '#d6f7ff');
+
+        // Open service bay interior wall + blueprint grid + back-wall diagnostic ECG screen
+        px(archX, roofY + 18, archW, baseY - roofY - 20, '#050a18');
+        for (let gx = archX + 12; gx < archX + archW - 6; gx += 14) {
+            px(gx, roofY + 20, 1, baseY - roofY - 26, 'rgba(38, 71, 170, 0.26)');
+        }
+        // Back-wall diagnostic monitor
+        const monW = Math.min(68, archW - 24);
+        const monX = bayCenter - Math.floor(monW / 2);
+        px(monX, roofY + 26, monW, 20, '#000102');
+        px(monX, roofY + 26, monW, 1, isRepairing ? '#4ade80' : '#2647AA');
+        px(monX, roofY + 45, monW, 1, isRepairing ? '#4ade80' : '#2647AA');
+        for (let wx = monX + 4; wx < monX + monW - 4; wx += 4) {
+            const wy = roofY + 35 + Math.round(Math.sin((wx + f12 * 4) * 0.24) * (isRepairing ? 5 : 2));
+            px(wx, wy, 3, 2, isRepairing ? '#4ade80' : '#36ADD9');
+        }
+        px(monX + 4, roofY + 41, monW - 8, 2, '#102156');
+        px(monX + 4, roofY + 41, Math.round(((monW - 8) * hull) / 100), 2, hull >= 100 ? '#4ade80' : '#f5b82e');
+
+        // Illuminated Roof Signboard: "[+] REPAIR CENTER [+]"
+        const signW = bayW - 16;
+        const signX = bayX + 8;
+        px(signX - 2, roofY, signW + 4, 18, '#000102');
+        px(signX, roofY + 1, signW, 16, '#071029');
+        const signRim = isRepairing ? '#4ade80' : '#36ADD9';
+        px(signX, roofY + 1, signW, 2, signRim);
+        px(signX, roofY + 15, signW, 2, signRim);
+        px(signX, roofY + 1, 2, 16, signRim);
+        px(signX + signW - 2, roofY + 1, 2, 16, signRim);
+        // Glowing emerald '+' pixel crosses flanking roof sign
+        [signX + 8, signX + signW - 14].forEach((cx) => {
+            px(cx + 2, roofY + 5, 2, 8, '#4ade80');
+            px(cx, roofY + 7, 6, 4, '#4ade80');
+            px(cx + 2, roofY + 8, 2, 2, '#d6f7ff');
+        });
+        ctx.font = '700 9px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = isRepairing ? '#dcfce7' : '#d6f7ff';
+        ctx.fillText('REPAIR CENTER', bayCenter, roofY + 9.5);
+
+        // Caution-striped hydraulic dock apron & glowing emerald/cyan dock pad
+        px(archX - 6, baseY - 6, archW + 12, 10, '#091124');
+        for (let sx = archX - 4; sx < archX + archW + 2; sx += 12) {
+            px(sx, baseY + 1, 6, 3, '#f5b82e');
+            px(sx + 6, baseY + 1, 6, 3, '#000102');
+        }
+        px(bayCenter - 38, baseY - 4, 76, 4, isRepairing ? '#4ade80' : '#36ADD9');
+        px(bayCenter - 26, baseY - 3, 52, 2, '#d6f7ff');
+
+        // Soft emerald/cyan interior bay lighting halo
+        drawLampHalo(ctx, bayCenter, roofY + 38, isRepairing ? 68 : 48,
+            isRepairing ? 'rgba(74, 222, 128, 0.26)' : 'rgba(54, 173, 217, 0.16)');
+
+        // =====================================================================
+        // FURNACEHEART PATROL SPRITE (exact 1:1 native 50x58 integer draw!)
+        // =====================================================================
         const pw = 50;
         const ph = 58;
         const mx = Math.round(mechX);
-        const my = H - ph - 8;
+        const my = H - ph - 14;
         // Contact shadow beneath boots
-        px(mx + 10, my + ph - 4, 30, 5, 'rgba(8, 10, 24, 0.55)');
+        px(mx + 10, my + ph - 4, 30, 5, 'rgba(8, 10, 24, 0.58)');
 
         if (mechImg) {
-            const frameIdx = reducedMotion
-                ? 0
+            const frameIdx = (reducedMotion || isRepairing)
+                ? (isRepairing && !reducedMotion ? Math.floor(time * 4) % 2 : 0)
                 : Math.floor(time * (mechFps || 11)) % (mechFrames || 9);
             ctx.drawImage(mechImg, frameIdx * pw, 0, pw, ph, mx, my, pw, ph);
         } else {
-            // Crisp placeholder silhouette while sprite decodes
             px(mx + 14, my + 12, 22, 34, '#c91e28');
             px(mx + 20, my + 20, 10, 8, '#ffd3ad');
+        }
+
+        // =====================================================================
+        // FOREGROUND OVERHEAD ROBOTIC WELDING ARMS, NANO-REPAIR BEAM & SPARKS
+        // =====================================================================
+        const armExtend = isRepairing ? 22 + Math.round(Math.sin(f12 * 0.85) * 4) : 4;
+        const armDrop = isRepairing ? 26 + Math.round(Math.cos(f12 * 1.0) * 3) : 10;
+        const railY = roofY + 18;
+
+        // Left overhead robotic arm
+        const lCarX = archX + 10 + Math.floor(armExtend * 0.55);
+        px(lCarX, railY, 10, 5, '#2647AA');
+        px(lCarX + 3, railY + 5, 4, armDrop, '#36ADD9');
+        const lTipX = lCarX + 5 + Math.floor(armExtend * 0.55);
+        const lTipY = railY + 4 + armDrop;
+        px(lCarX + 5, lTipY, Math.max(6, lTipX - lCarX - 3), 4, '#2647AA');
+        px(lTipX, lTipY, 4, 4, isRepairing ? '#f5b82e' : '#BB6C62');
+
+        // Right overhead robotic arm
+        const rCarX = archX + archW - 20 - Math.floor(armExtend * 0.55);
+        px(rCarX, railY, 10, 5, '#2647AA');
+        px(rCarX + 3, railY + 5, 4, armDrop, '#36ADD9');
+        const rTipX = rCarX + 2 - Math.floor(armExtend * 0.55);
+        const rTipY = railY + 4 + armDrop;
+        px(rTipX + 2, rTipY, Math.max(6, rCarX - rTipX + 2), 4, '#2647AA');
+        px(rTipX - 2, rTipY, 4, 4, isRepairing ? '#4ade80' : '#BB6C62');
+
+        // Active Repair VFX: emerald nano-repair scan beam, welding sparks & floating '+' icons
+        if (isRepairing && !reducedMotion) {
+            // Translucent emerald repair field & vertical sweep bar over Furnaceheart
+            px(bayCenter - 30, railY + 2, 60, baseY - railY - 6, 'rgba(74, 222, 128, 0.16)');
+            const scanY = railY + 4 + ((f12 * 5) % Math.max(20, baseY - railY - 12));
+            px(bayCenter - 32, scanY, 64, 3, '#4ade80');
+            px(bayCenter - 26, scanY + 1, 52, 1, '#d6f7ff');
+
+            // Welding arc flashes + cascading golden sparks
+            const flash = (f12 % 2) === 0;
+            px(lTipX + 3, lTipY - 1, 5, 5, flash ? '#fef9c3' : '#f5b82e');
+            px(rTipX - 4, rTipY - 1, 5, 5, flash ? '#d6f7ff' : '#4ade80');
+            for (let si = 0; si < 12; si++) {
+                const t = ((time * 1.5) + si * 0.083) % 1;
+                const leftSide = si % 2 === 0;
+                const ox = leftSide ? lTipX + 5 : rTipX - 2;
+                const oy = leftSide ? lTipY + 2 : rTipY + 2;
+                const dir = leftSide ? -1 : 1;
+                const sx = Math.round(ox + dir * (3 + t * 22 + (si % 4) * 2));
+                const sy = Math.round(oy - 5 * t + 36 * t * t);
+                if (sy < baseY + 2) {
+                    px(sx, sy, 2, 2, t < 0.35 ? '#fef9c3' : (t < 0.7 ? '#f5b82e' : '#fb923c'));
+                }
+            }
+            // Floating emerald '+' heal motes rising above Furnaceheart
+            for (let hi = 0; hi < 3; hi++) {
+                const hp = ((time * 0.9) + hi * 0.33) % 1;
+                const hx = Math.round(bayCenter - 14 + hi * 14 + Math.sin(hp * Math.PI * 2) * 3);
+                const hy = Math.round(baseY - 14 - hp * 48);
+                px(hx - 2, hy, 5, 1, '#4ade80');
+                px(hx, hy - 2, 1, 5, '#4ade80');
+            }
         }
     }
 

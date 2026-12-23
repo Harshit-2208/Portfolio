@@ -21,7 +21,9 @@ test('validatePortfolioData accepts the shipped single data source', () => {
     const visible = PORTFOLIO_DATA.projects.filter((p) => !p.hidden);
     assert.ok(visible.length >= 5);
     assert.equal(visible.filter((p) => p.flagship).length, 3);
-    assert.equal(visible[0].slug, 'camelguard');
+    assert.equal(visible[0].slug, 'ayu');
+    assert.equal(visible[0].liveUrl, 'https://asdj31p2238y98.vercel.app/');
+    assert.equal(PORTFOLIO_DATA.owner.resumeUrl, './assets/Harshit_Kandpal_Resume.pdf');
     assert.equal(visible[visible.length - 1].slug, 'portfolio');
 });
 

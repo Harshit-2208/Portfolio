@@ -27,14 +27,13 @@
             name: 'Harshit Kandpal',
             shortName: 'HARSHIT',
             role: 'First-Year CS Student & Open-Source Contributor',
-            valueProposition: 'I build agent security runtimes, interactive LLM tools, 60 FPS browser physics simulations, and open-source CLI features.',
+            valueProposition: 'I build clinical decision-support AI apps (AYU), interactive LLM tools, 60 FPS browser physics simulations, and open-source CLI features.',
             university: 'Newton School of Technology',
             cohort: 'S140',
             availability: 'Open to Summer & Remote SWE / ML Internships',
             siteUrl: 'https://portfolio-harshit-2208.vercel.app',
             email: 'harshitkandpal2008@gmail.com',
-            // Set to './assets/Harshit_Kandpal_Resume.pdf' once the PDF file is added to assets/
-            resumeUrl: '',
+            resumeUrl: './assets/Harshit_Kandpal_Resume.pdf',
             github: 'https://github.com/Harshit-2208',
             githubHandle: '@Harshit-2208',
             linkedin: 'https://www.linkedin.com/in/harshit-kandpal-14716a3ba/',
@@ -49,29 +48,33 @@
 
         projects: [
             {
-                slug: 'camelguard',
-                title: 'CaMeLGuard — MCP Capability Runtime',
+                slug: 'ayu',
+                title: 'AYU — Early Health-Risk Detection',
                 flagship: true,
                 category: 'ai-fullstack',
-                categoryLabel: 'Agent Security',
-                status: 'Active',
-                schematic: 'camelguard',
-                summary: 'CaMeL-style capability runtime for MCP agents that separates planning from execution and attaches provenance tags so untrusted tool output cannot steer control flow.',
+                categoryLabel: 'Health AI · Argonyx-26',
+                status: 'Live',
+                schematic: 'ayu',
+                summary: 'Early health-risk detection and clinical decision-support platform (Team AYU, Argonyx\'26 at RV University) combining NEWS2, qSOFA, personal 7-day baselines, 3-hour trends, and bilingual English/Hindi Gemini explanations.',
                 pbr: {
-                    problem: 'Prompt-injected tool outputs can hijack agent control flow when LLM planners execute raw responses directly.',
-                    built: 'Plan-then-execute capability runtime with provenance-tagged data boundaries for MCP agents.',
-                    result: 'Untrusted tool outputs stay data-scoped and cannot alter planned control flow.'
+                    problem: 'Fixed hospital thresholds like NEWS2 miss slow personal deterioration and ignore missed doses or symptoms.',
+                    built: '0–100 additive risk engine with 7-day baselines, 3-hour trends, PDF/photo intake, and EN/Hindi explanations.',
+                    result: '65-min median head start over NEWS2 on 55 synthetic runs; 43 REST APIs, WebSocket & 214 pytest tests.'
                 },
-                role: 'Creator & developer — designed the plan-then-execute boundary and provenance-tagging runtime for MCP tool calls.',
-                stack: ['Python', 'MCP', 'Capability Security', 'Provenance Tags'],
-                metrics: [],
-                problem: 'Standard tool-calling agents feed raw external tool outputs straight back into the control loop, allowing indirect prompt injections inside retrieved data to hijack subsequent tool calls.',
-                whatIBuilt: 'A CaMeL-style capability runtime for MCP agents that splits trusted planning from execution and tags values with provenance metadata so untrusted tool outputs cannot steer control flow.',
-                howIMeasured: '',
-                outcome: 'Public open-source Python runtime enforcing provenance-aware separation between trusted control plans and untrusted MCP tool outputs.',
+                role: 'Team AYU developer (Argonyx\'26, RV University — with Ishan Sharma, Aryan Verma & Vinay) — built and deployed the collaborative AYU web application.',
+                stack: ['TypeScript', 'React', 'Python', 'FastAPI', 'Gemini AI'],
+                metrics: [
+                    { value: '65 min', label: 'median lead vs NEWS2 (55 synthetic runs)' },
+                    { value: '214 Tests', label: 'pytest backend · 43 REST APIs + WS' }
+                ],
+                problem: 'Early warning scores like NEWS2 apply identical thresholds to every patient, missing gradual deterioration inside "normal" ranges, causing alert fatigue for chronic patients, and ignoring missed medications or reported symptoms.',
+                whatIBuilt: 'AYU (decision support, not diagnosis): a transparent 0–100 additive scoring engine uniting NEWS2, qSOFA, a patient\'s 7-day personal baseline, 3-hour trends, missed critical doses, and symptoms — paired with clinician/patient portals, PDF/handwritten report photo extraction, QR self-registration, and English/Hindi Gemini explanations with offline fallback.',
+                howIMeasured: 'Evaluated on /evaluation across 55 seeded 8-hour synthetic physiology scenarios (5 seeds) and 50 patient-days at rest: 65-min median head start on urgent review (48 AYU first, 7 tied, 0 NEWS2 first) plus 214 backend pytest tests. Note: synthetic physiology benchmark, not clinical validation.',
+                outcome: 'Live public deployment on Vercel backed by 43 REST endpoints, live WebSocket ward streaming, and full offline fallback.',
                 whatIdDoDifferently: '',
-                repoUrl: 'https://github.com/Harshit-2208/camelguard',
-                liveUrl: '',
+                repoUrl: 'https://github.com/Harshit-2208/T3-Nexora',
+                liveUrl: 'https://asdj31p2238y98.vercel.app/',
+                liveUrlKey: 't3-nexora',
                 previewImage: null,
                 previewAlt: '',
                 interactiveDemo: null
@@ -133,7 +136,7 @@
                 liveUrl: 'https://llm-pipeline-explorer-omega.vercel.app',
                 previewImage: null,
                 previewAlt: '',
-                interactiveDemo: null
+                interactiveDemo: 'upgrade-station'
             },
             {
                 slug: 'llm-playground',
@@ -164,33 +167,6 @@
                 interactiveDemo: null
             },
             {
-                // Hidden on the live page until T3-Nexora's description & real metrics are supplied
-                slug: 't3-nexora',
-                title: 'T3-Nexora',
-                flagship: false,
-                hidden: true,
-                category: 'web-sim',
-                categoryLabel: 'Argonyx-26',
-                status: 'Live',
-                schematic: 't3-nexora',
-                summary: 'Web application built with React, TypeScript, and Vite for Argonyx-26.',
-                pbr: null,
-                role: 'Frontend developer',
-                stack: ['TypeScript', 'React', 'Vite', 'Vercel'],
-                metrics: [],
-                problem: 'Argonyx-26 web application project.',
-                whatIBuilt: 'React and TypeScript web interface deployed on Vercel.',
-                howIMeasured: '',
-                outcome: 'Live deployment on Vercel.',
-                whatIdDoDifferently: '',
-                repoUrl: 'https://github.com/Harshit-2208/T3-Nexora',
-                liveUrl: 'https://asdj31p2238y98.vercel.app/',
-                liveUrlKey: 't3-nexora',
-                previewImage: null,
-                previewAlt: '',
-                interactiveDemo: null
-            },
-            {
                 slug: 'portfolio',
                 title: 'Personal Portfolio',
                 flagship: false,
@@ -212,7 +188,7 @@
                 howIMeasured: 'Verified with automated Node unit tests, static placeholder checks, keyboard navigation, and multi-viewport visual audits.',
                 outcome: 'Zero-framework portfolio deployed on Vercel that also works directly from disk over file://.',
                 whatIdDoDifferently: '',
-                repoUrl: '',
+                repoUrl: 'https://github.com/Harshit-2208/Portfolio',
                 liveUrl: 'https://portfolio-harshit-2208.vercel.app/',
                 previewImage: null,
                 previewAlt: '',
@@ -291,17 +267,6 @@
                     summary: 'Investigated and documented reproduction findings on yazses Issue #22.',
                     status: '',
                     date: ''
-                },
-                {
-                    repo: 'Harshit-2208/camelguard',
-                    repoUrl: 'https://github.com/Harshit-2208/camelguard',
-                    title: 'CaMeL-style capability runtime for MCP agents',
-                    items: [
-                        { label: 'camelguard ↗', url: 'https://github.com/Harshit-2208/camelguard', primary: false }
-                    ],
-                    summary: 'CaMeL-style capability runtime for MCP agents: plan-then-execute with provenance tags so untrusted tool output cannot steer control flow.',
-                    status: '',
-                    date: ''
                 }
             ],
             coursework: {
@@ -309,40 +274,40 @@
                 repoUrl: '',
                 branch: 'student/S140',
                 branchUrl: '',
-                visibilityNote: 'Private NST classroom repo',
+                visibilityNote: 'Fixed string literal pointer bugs & updated std::all_of guides',
                 tasks: ''
             }
         },
 
         skills: [
             {
-                title: 'PRIMARY WEAPONS // LANGUAGES',
+                title: 'PRIMARY WEAPONS // CORE STACK',
                 accent: 'red',
                 items: [
-                    { name: 'JavaScript (ES6+)', level: 'Daily use', usedIn: 'Touchdown Sim, LLM Tools, Portfolio' },
-                    { name: 'HTML5 & CSS3', level: 'Daily use', usedIn: 'Portfolio, Vercel Web Apps' },
-                    { name: 'Python', level: 'Comfortable', usedIn: 'CaMeLGuard, scikit-learn triage' },
-                    { name: 'C++', level: 'Learning', usedIn: 'nst-org/exercism-cpp (S140)' }
-                ]
-            },
-            {
-                title: 'ARMOR & CHASSIS // WEB, CANVAS & AI',
-                accent: 'amber',
-                items: [
+                    { name: 'Python', level: 'Daily use', usedIn: 'AYU backend, scikit-learn triage' },
+                    { name: 'HTML5 & CSS3', level: 'Daily use', usedIn: 'Portfolio, Touchdown Sim, Web Apps' },
                     { name: 'HTML5 Canvas', level: 'Comfortable', usedIn: 'Touchdown Sim, Portfolio Hero' },
-                    { name: 'LLM & MCP Tooling', level: 'Comfortable', usedIn: 'CaMeLGuard, LLM Pipeline Explorer' },
-                    { name: 'Groq API', level: 'Comfortable', usedIn: 'LLM Playground Console' },
-                    { name: 'React & TypeScript', level: 'Learning', usedIn: 'T3-Nexora' }
+                    { name: 'LLM & AI Tooling', level: 'Comfortable', usedIn: 'AYU (Gemini), LLM Pipeline Explorer, Groq API' }
                 ]
             },
             {
-                title: 'TARGETING SYSTEMS // TOOLS & WORKFLOW',
+                title: 'TARGETING SYSTEMS // CLOUD & TOOLS',
                 accent: 'cobalt',
                 items: [
-                    { name: 'Git & GitHub', level: 'Daily use', usedIn: 'Playwright, Appwrite, OSS PRs' },
-                    { name: 'Vercel', level: 'Daily use', usedIn: 'Live web deployments' },
-                    { name: 'Node Test & CLI', level: 'Comfortable', usedIn: 'Portfolio tests, Playwright CLI' },
-                    { name: 'Ollama', level: 'Learning', usedIn: 'Local LLM experiments' }
+                    { name: 'Git & GitHub', level: 'Daily use', usedIn: 'Playwright, Appwrite, freeCodeCamp' },
+                    { name: 'Vercel', level: 'Daily use', usedIn: 'AYU, Touchdown Sim, LLM Tools, Portfolio' },
+                    { name: 'Linux CLI', level: 'Comfortable', usedIn: 'Playwright CLI, Git workflows, Node Test' },
+                    { name: 'Blender & Ollama', level: 'Comfortable', usedIn: '3D assets & local LLM experiments' }
+                ]
+            },
+            {
+                title: 'LEARNING // CURRENTLY STUDYING',
+                accent: 'amber',
+                items: [
+                    { name: 'Languages', level: 'Learning', detail: 'JavaScript, TypeScript, C++' },
+                    { name: 'Frameworks & Libraries', level: 'Learning', detail: 'React, FastAPI, Tailwind CSS, Three.js, Scikit-learn, Vite' },
+                    { name: 'Databases & Streaming', level: 'Learning', detail: 'PostgreSQL, Apache Kafka, OpenSearch (Aiven)' },
+                    { name: 'Build & Containers', level: 'Learning', detail: 'CMake, Docker' }
                 ]
             }
         ],
@@ -356,11 +321,11 @@
                 linkUrl: 'https://github.com/microsoft/playwright/pull/44428'
             },
             {
-                kind: 'Agent Security',
-                title: 'CaMeLGuard — MCP Capability Runtime',
-                detail: 'Plan-then-execute Python runtime with provenance tags isolating untrusted tool outputs from agent control flow.',
-                linkLabel: 'View camelguard ↗',
-                linkUrl: 'https://github.com/Harshit-2208/camelguard'
+                kind: 'RV Hackathon (Argonyx-26)',
+                title: 'AYU — Early Health-Risk Detection',
+                detail: 'Built and deployed collaborative early health-risk decision-support platform (React, TypeScript, FastAPI, Gemini AI) with 214 backend pytest tests.',
+                linkLabel: 'Open AYU Live ↗',
+                linkUrl: 'https://asdj31p2238y98.vercel.app/'
             },
             {
                 kind: 'Live AI Tools',
@@ -381,7 +346,7 @@
         aboutDraft: {
             paragraphs: [
                 'I am a first-year Computer Science student at Newton School of Technology (cohort S140) focused on turning abstract systems concepts into interactive software people can inspect in a browser or run from the CLI.',
-                'Across projects like CaMeLGuard, a 60 FPS spacecraft spring-damper simulation, interactive LLM tools, and open-source contributions to Microsoft Playwright, Appwrite, freeCodeCamp, and scikit-learn, I prioritize clear reproduction steps, careful engineering fundamentals, and shipping code that holds up under real edge cases.'
+                'Across projects like AYU (early health-risk decision support built for Argonyx\'26), a 60 FPS spacecraft spring-damper simulation, interactive LLM tools, and open-source contributions to Microsoft Playwright, Appwrite, freeCodeCamp, and scikit-learn, I prioritize clear reproduction steps, careful engineering fundamentals, and shipping code that holds up under real edge cases.'
             ]
         },
 

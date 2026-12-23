@@ -192,6 +192,21 @@ body.recruiter-mode .flying-mech-canvas {
     background-color: var(--paper-cream);
     border-bottom: 3px solid var(--carbon);
     box-shadow: 0 4px 0 rgba(21, 24, 30, 0.16);
+    transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.18s ease;
+    will-change: transform;
+}
+
+.hud-header.is-flight-hidden {
+    transform: translateY(-104%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hud-header:has(:focus-visible),
+body.recruiter-mode .hud-header.is-flight-hidden {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .hud-inner {
@@ -671,7 +686,10 @@ body.recruiter-mode .flying-mech-canvas {
 }
 
 .recruiter-hint-btn {
-    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 2px;
     border: none;
     background: none;
     color: var(--cobalt-dark);
@@ -774,6 +792,101 @@ body.recruiter-mode .flying-mech-canvas {
 .deck-ctrl-btn--accent {
     background: var(--cobalt-tint);
     color: var(--cobalt-dark);
+}
+
+/* Furnaceheart Automatic Emotion & Neural Chip Telemetry Strip inside Hero Bay */
+.mech-emotion-bar {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--paper-cream);
+    border: 2px solid var(--carbon);
+}
+
+[data-theme="night"] .mech-emotion-bar {
+    background: #071029;
+    border-color: #2647AA;
+    box-shadow: inset 0 0 0 1px #102156;
+}
+
+.mech-emotion-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.mech-emotion-title {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+}
+
+[data-theme="night"] .mech-emotion-title {
+    color: #9ec5db;
+}
+
+.mech-mood-pill {
+    padding: 2px 7px;
+    background: var(--carbon);
+    border: 1.5px solid var(--amber);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.04em;
+}
+
+[data-theme="night"] .mech-mood-pill {
+    background: #000102;
+    border-color: #36ADD9;
+    color: #7ce0ff;
+}
+
+.mech-emotion-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(38, 71, 170, 0.42);
+}
+
+.mech-chip-pill {
+    padding: 2px 7px;
+    background: var(--cobalt-tint);
+    border: 1.5px solid var(--cobalt);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cobalt-dark);
+}
+
+[data-theme="night"] .mech-chip-pill {
+    background: #101d3f;
+    border-color: #36ADD9;
+    color: #7ce0ff;
+}
+
+.mech-chip-pill.is-upgraded {
+    background: #1e1038;
+    border-color: #c084fc;
+    color: #e9d5ff;
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.35);
+}
+
+.mech-emotion-hint {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+}
+
+[data-theme="night"] .mech-emotion-hint {
+    color: #94a3b8;
 }
 
 /* Red Technical Blueprint Schematic Stamp overlaid on top-left of Mech poster */
@@ -1238,6 +1351,27 @@ body.recruiter-mode .missions-grid--radial {
     border-right-color: #36ADD9;
 }
 
+/* Emerald nano-repair highlight when Furnaceheart docks at Mission 3 Repair Station */
+.mission-card.is-mech-repairing {
+    border-color: var(--green);
+    box-shadow: 0 0 24px rgba(47, 107, 60, 0.35), 6px 6px 0 var(--carbon);
+}
+
+[data-theme="night"] .mission-card.is-mech-repairing {
+    border-color: #4ade80;
+    box-shadow: 0 0 26px rgba(74, 222, 128, 0.34), 6px 6px 0 #000102;
+}
+
+[data-theme="night"] .mission-card.is-mech-repairing::before {
+    border-top-color: #4ade80;
+    border-left-color: #4ade80;
+}
+
+[data-theme="night"] .mission-card.is-mech-repairing::after {
+    border-bottom-color: #4ade80;
+    border-right-color: #4ade80;
+}
+
 .mission-header {
     display: flex;
     align-items: center;
@@ -1451,6 +1585,234 @@ body.recruiter-mode .missions-grid--radial {
     color: #ffffff;
 }
 
+/* Mission 3 (OP-03 — LLM Pipeline Explorer) Interactive AI & Neural Chip Upgrade Station */
+.upgrade-widget {
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--cobalt-tint);
+    border: 2px solid var(--cobalt);
+    transition: border-color 0.14s steps(2, end), box-shadow 0.14s steps(2, end);
+}
+
+[data-theme="night"] .upgrade-widget {
+    background: #090e26;
+    border-color: #36ADD9;
+    box-shadow: inset 0 0 0 2px #1a184a;
+}
+
+.upgrade-widget.is-upgrading {
+    border-color: #a855f7;
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.36);
+}
+
+[data-theme="night"] .upgrade-widget.is-upgrading {
+    border-color: #c084fc;
+    box-shadow: inset 0 0 0 2px #4c1d95, 0 0 22px rgba(192, 132, 252, 0.38);
+}
+
+.upgrade-widget.is-maxed {
+    border-color: #4ade80;
+}
+
+[data-theme="night"] .upgrade-widget.is-maxed {
+    border-color: #c084fc;
+    box-shadow: inset 0 0 0 2px #3b0764, 0 0 16px rgba(54, 173, 217, 0.25);
+}
+
+.upgrade-widget-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cobalt-dark);
+}
+
+[data-theme="night"] .upgrade-widget-top {
+    color: #7ce0ff;
+}
+
+.upgrade-widget.is-upgrading .upgrade-widget-top,
+[data-theme="night"] .upgrade-widget.is-upgrading .upgrade-widget-top,
+[data-theme="night"] .upgrade-widget.is-maxed .upgrade-widget-top {
+    color: #e9d5ff;
+}
+
+.upgrade-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.upgrade-chip-badge {
+    padding: 3px 8px;
+    background: var(--paper-cream);
+    border: 1.5px solid var(--carbon);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+[data-theme="night"] .upgrade-chip-badge {
+    background: #101a38;
+    border-color: #2647AA;
+    color: #7ce0ff;
+}
+
+[data-theme="night"] .upgrade-chip-badge.is-upgraded {
+    background: #241042;
+    border-color: #c084fc;
+    color: #f3e8ff;
+}
+
+.repair-cell.is-upgraded {
+    background: #a855f7;
+    border-color: #000102;
+}
+
+[data-theme="night"] .repair-cell.is-upgraded {
+    background: #c084fc;
+    border-color: #000102;
+}
+
+.repair-widget {
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--green-tint);
+    border: 2px solid var(--green);
+    transition: border-color 0.14s steps(2, end), box-shadow 0.14s steps(2, end);
+}
+
+[data-theme="night"] .repair-widget {
+    background: #071029;
+    border-color: #36ADD9;
+    box-shadow: inset 0 0 0 2px #102156;
+}
+
+.repair-widget.is-repairing {
+    border-color: var(--green);
+    box-shadow: 0 0 14px rgba(47, 107, 60, 0.35);
+}
+
+[data-theme="night"] .repair-widget.is-repairing {
+    border-color: #4ade80;
+    box-shadow: inset 0 0 0 2px #14532d, 0 0 18px rgba(74, 222, 128, 0.28);
+}
+
+.repair-widget-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+[data-theme="night"] .repair-widget-top {
+    color: #7ce0ff;
+}
+
+.repair-widget.is-repairing .repair-widget-top {
+    color: var(--green);
+}
+
+[data-theme="night"] .repair-widget.is-repairing .repair-widget-top {
+    color: #4ade80;
+}
+
+.repair-canvas {
+    width: 100%;
+    height: 92px;
+    margin: 8px 0;
+    border: 2px solid var(--carbon);
+    background: #000102;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+[data-theme="night"] .repair-canvas {
+    border-color: #2647AA;
+}
+
+.repair-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.repair-cells {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 3px;
+    flex: 1;
+}
+
+.repair-cell {
+    height: 10px;
+    background: rgba(20, 24, 28, 0.22);
+    border: 1px solid var(--carbon);
+}
+
+[data-theme="night"] .repair-cell {
+    background: #102156;
+    border-color: #2647AA;
+}
+
+.repair-cell.is-filled {
+    background: var(--amber);
+    border-color: var(--carbon);
+}
+
+.repair-cell.is-restored {
+    background: var(--green);
+    border-color: var(--carbon);
+}
+
+[data-theme="night"] .repair-cell.is-filled {
+    background: #f5b82e;
+    border-color: #000102;
+}
+
+[data-theme="night"] .repair-cell.is-restored {
+    background: #4ade80;
+    border-color: #000102;
+}
+
+.repair-pct {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 44px;
+    text-align: right;
+}
+
+[data-theme="night"] .repair-pct {
+    color: #4ade80;
+}
+
+.repair-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.repair-actions .tac-btn {
+    flex: 1;
+    min-height: 44px;
+}
+
 .chip-row {
     display: flex;
     flex-wrap: wrap;
@@ -1527,6 +1889,9 @@ body.recruiter-mode .missions-grid--radial {
 }
 
 .oss-repo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-family: var(--font-mono);
     font-weight: 700;
     font-size: 15px;
@@ -1540,8 +1905,8 @@ body.recruiter-mode .missions-grid--radial {
 .oss-pr-chip {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
-    padding: 2px 8px;
+    min-height: 44px;
+    padding: 6px 10px;
     background: var(--carbon);
     border: 2px solid var(--amber);
     color: var(--amber);
@@ -2379,13 +2744,13 @@ body.recruiter-mode *::after {
 }
 
 /* ============================================================================
-   NIGHT OPS — PATROL STRIP, HORIZON TRIM & SPRITE-SHEET ICONS
+   NIGHT OPS — PATROL STRIP, ALLIED REPAIR CENTER, HORIZON TRIM & SPRITE ICONS
    ============================================================================ */
 .night-patrol-strip {
     display: none;
     width: 100%;
-    height: 76px;
-    background: #12173d;
+    height: 112px;
+    background: #090d14;
     border-top: 3px solid #0b0e29;
     border-bottom: 3px solid #0b0e29;
     overflow: hidden;
@@ -2401,10 +2766,391 @@ body.recruiter-mode .night-patrol-strip {
 
 #patrol-canvas {
     width: 100%;
-    height: 76px;
+    height: 112px;
     display: block;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+}
+
+/* Allied Repair Center Console inside 03 // ALLIED OPERATIONS (#opensource) */
+.allied-repair-bar {
+    display: grid;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    background: #0a1224;
+    border: 3px solid #2647AA;
+    box-shadow: inset 0 0 0 2px #102156, 5px 5px 0 #000102;
+    transition: border-color 0.14s steps(2, end), box-shadow 0.14s steps(2, end);
+}
+
+.allied-repair-bar.is-welding {
+    border-color: #4ade80;
+    box-shadow: inset 0 0 0 2px #14532d, 0 0 22px rgba(74, 222, 128, 0.24), 5px 5px 0 #000102;
+}
+
+.allied-repair-id {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.allied-repair-emblem {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #071029;
+    border: 2px solid #4ade80;
+    box-shadow: 3px 3px 0 #000102;
+}
+
+.allied-repair-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.allied-repair-title {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #d6f7ff;
+    letter-spacing: 0.04em;
+}
+
+.allied-repair-sub {
+    margin: 5px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #b8cad6;
+}
+
+.allied-repair-telemetry {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.allied-repair-meter-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.allied-repair-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cobalt-dark);
+}
+
+.allied-repair-pct {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #15803d;
+    min-width: 44px;
+    text-align: right;
+}
+
+[data-theme="night"] .allied-repair-label,
+.section-block--carbon .allied-repair-label {
+    color: #7ce0ff;
+}
+
+[data-theme="night"] .allied-repair-pct,
+.section-block--carbon .allied-repair-pct {
+    color: #4ade80;
+}
+
+html:not([data-theme="night"]) #allied-repair-btn {
+    display: none;
+}
+
+.allied-repair-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.allied-chip {
+    padding: 3px 8px;
+    background: #000102;
+    border: 1px solid #2647AA;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: #9ec5db;
+}
+
+.allied-repair-bar.is-welding .allied-chip {
+    border-color: #4ade80;
+    color: #dcfce7;
+}
+
+@media (min-width: 900px) {
+    .allied-repair-bar {
+        grid-template-columns: 1.35fr 1fr auto;
+    }
+    .allied-repair-bar--forge {
+        grid-template-columns: 248px minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+/* Uploaded Furnaceheart Repair Forge Artwork inside 03 // ALLIED OPERATIONS */
+.allied-forge-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    background: radial-gradient(circle at 50% 62%, rgba(234, 88, 12, 0.22) 0%, rgba(16, 33, 86, 0.36) 56%, rgba(0, 1, 2, 0.85) 100%);
+    border: 2px solid #2647AA;
+    overflow: hidden;
+}
+
+.allied-repair-bar.is-welding .allied-forge-visual {
+    border-color: #4ade80;
+    background: radial-gradient(circle at 50% 62%, rgba(74, 222, 128, 0.28) 0%, rgba(54, 173, 217, 0.24) 52%, rgba(0, 1, 2, 0.88) 100%);
+}
+
+.allied-forge-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 224px;
+    height: auto;
+    filter: drop-shadow(0 8px 14px rgba(0, 1, 2, 0.82));
+}
+
+.allied-forge-glow {
+    position: absolute;
+    inset: auto 18% 8px 18%;
+    height: 18px;
+    z-index: 1;
+    background: rgba(245, 184, 46, 0.36);
+    filter: blur(8px);
+}
+
+.allied-repair-bar.is-welding .allied-forge-glow {
+    background: rgba(74, 222, 128, 0.56);
+}
+
+.allied-forge-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.allied-forge-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.repair-cell.is-critical {
+    background: #ef4444;
+    border-color: #000102;
+}
+
+.repair-cell.is-hostile {
+    background: #fb7185;
+    border-color: #000102;
+}
+
+/* ============================================================================
+   SECTOR 04 — MINI BATTLE PROVING GROUNDS PANEL (#armory)
+   ============================================================================ */
+.battle-arena-panel {
+    margin-top: 28px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+[data-theme="night"] .battle-arena-panel {
+    background: linear-gradient(180deg, #0b1322 0%, #10192b 100%);
+    border-color: #BB6C62;
+    box-shadow: inset 0 0 0 2px #102156, 6px 6px 0 #000102;
+}
+
+.battle-arena-panel.is-under-fire {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.30), 6px 6px 0 #000102 !important;
+}
+
+.battle-arena-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.battle-arena-title {
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.battle-stage-wrap {
+    width: 100%;
+    border: 3px solid var(--carbon);
+    background: #000102;
+    overflow: hidden;
+}
+
+[data-theme="night"] .battle-stage-wrap {
+    border-color: #2647AA;
+}
+
+#battle-arena-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 184;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.battle-hud-row {
+    display: grid;
+    gap: 12px;
+}
+
+@media (min-width: 700px) {
+    .battle-hud-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.battle-meter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--paper-cream);
+    border: 2px solid var(--carbon);
+}
+
+[data-theme="night"] .battle-meter {
+    background: #050a18;
+    border-color: #2647AA;
+}
+
+.battle-enemy-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red-dark);
+    white-space: nowrap;
+}
+
+[data-theme="night"] .battle-enemy-label {
+    color: #fb7185;
+}
+
+.battle-enemy-pct {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red-dark);
+    min-width: 44px;
+    text-align: right;
+}
+
+[data-theme="night"] .battle-enemy-pct {
+    color: #fb7185;
+}
+
+.battle-log-line {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+}
+
+.battle-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ============================================================================
+   SECTOR 05 — DIRECT-ON-WEBPAGE ANIMATED VOLTAIC RIFT PORTAL (NO BOX!)
+   ============================================================================ */
+.warp-portal-open {
+    margin-top: 34px;
+    padding: 4px 0 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.warp-portal-stage--open {
+    width: 100%;
+    max-width: 660px;
+    margin: 0 auto;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    overflow: visible;
+    position: relative;
+    transition: transform 0.16s ease, filter 0.18s ease;
+}
+
+.warp-portal-stage--open:hover,
+.warp-portal-stage--open:focus-visible {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 22px rgba(255, 118, 28, 0.48)) drop-shadow(0 0 12px rgba(124, 224, 255, 0.35));
+}
+
+.warp-portal-open.is-warping .warp-portal-stage--open {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 34px rgba(255, 118, 28, 0.78)) drop-shadow(0 0 24px rgba(124, 224, 255, 0.65));
+}
+
+#warp-portal-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 350;
+    display: block;
+    background: transparent;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.warp-portal-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    max-width: 540px;
+}
+
+.warp-portal-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+}
+
+[data-theme="night"] .warp-portal-desc {
+    color: #dbeafe;
 }
 
 /* Low-contrast horizon silhouette trim at top of #opensource and <footer> */
