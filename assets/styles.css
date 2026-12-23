@@ -1,29 +1,35 @@
 /* ============================================================================
    HARSHIT KANDPAL — INDUSTRIAL PIXEL-BLUEPRINT TECH-MANUAL PORTFOLIO
-   Original industrial sci-fi poster aesthetic • Offline file:// safe • WCAG AA
+   Offline file:// safe • WCAG AA+ contrast • 320px to 1440px responsive
    ============================================================================ */
 
 :root {
-    --paper-ice: #e4f1ef;
-    --paper-cream: #f4eee3;
-    --paper-card: #fbf8f1;
-    --carbon: #15181e;
-    --carbon-soft: #222731;
-    --steel: #4a5568;
-    --steel-muted: #5a6577;
-    --red: #d9232e;
-    --red-dark: #9e151e;
-    --red-tint: #fdebec;
-    --cobalt: #3c5ec2;
-    --cobalt-dark: #253d88;
-    --cobalt-tint: #ebf0fc;
-    --amber: #f0a016;
-    --amber-dark: #995f04;
-    --amber-tint: #fef5e1;
-    --green: #16803c;
-    --green-tint: #e4f7ea;
-    --ink: #15181e;
-    --ink-muted: #4b5563;
+    /* Tactical War-Mech Field-Manual Palette (Olive Drab + Steel-Blue + Safety Orange + Caution Yellow) */
+    --paper-ice: #dfe7ec;
+    --paper-cream: #e9eef2;
+    --paper-card: #f6f8fa;
+    --olive: #565848;
+    --olive-dark: #3b3e32;
+    --steel-blue: #4c6b7e;
+    --carbon: #14181c;
+    --carbon-soft: #1f252b;
+    --steel: #4d5863;
+    --red: #c2410c;       /* Safety-orange / warhead crimson CTA */
+    --red-dark: #9a3412;
+    --red-tint: #ffedd5;
+    --cobalt: #33556b;    /* Tactical steel-blue armor plating */
+    --cobalt-dark: #223b4d;
+    --cobalt-tint: #e1ebf2;
+    --amber: #e5a823;     /* Military caution stencil yellow */
+    --amber-dark: #784b06;
+    --amber-tint: #fef3c7;
+    --green: #2f6b3c;     /* Tactical olive-green status */
+    --green-tint: #e0f2e5;
+    --ink: #14181c;
+    --ink-muted: #2c353d; /* >= 10:1 contrast on drafting slate paper */
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-pixel: 'Press Start 2P', monospace;
 }
 
 *, *::before, *::after {
@@ -35,18 +41,30 @@ html {
     scroll-behavior: smooth;
     background-color: var(--paper-cream);
     color: var(--ink);
-    font-family: 'JetBrains Mono', 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.62;
 }
 
 body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100svh;
     background-color: var(--paper-cream);
     color: var(--ink);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+}
+
+body,
+.hud-header,
+.section-block,
+.tac-panel,
+.mission-card,
+.dialogue-box,
+.mech-bay,
+.recruiter-section,
+.site-footer {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -73,10 +91,11 @@ img, svg, canvas { display: block; max-width: 100%; }
     left: 12px;
     top: -80px;
     z-index: 200;
-    padding: 10px 14px;
+    padding: 12px 16px;
     background: var(--red);
     color: #ffffff;
     border: 3px solid var(--carbon);
+    font-family: var(--font-mono);
     font-weight: 700;
     font-size: 13px;
     box-shadow: 4px 4px 0 var(--carbon);
@@ -84,18 +103,34 @@ img, svg, canvas { display: block; max-width: 100%; }
 
 .skip-link:focus { top: 12px; }
 
+/* High-visibility keyboard focus outlines */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+[tabindex]:focus-visible {
     outline: 3px solid var(--red);
     outline-offset: 2px;
 }
 
+.section-block--carbon a:focus-visible,
+.section-block--carbon button:focus-visible,
+.site-footer a:focus-visible,
+.comms-direct a:focus-visible,
+.comms-direct button:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+}
+
+/* Pixel font reserved strictly for Hero H1 & Section H2 headings */
 .font-pixel {
-    font-family: 'Press Start 2P', monospace;
+    font-family: var(--font-pixel);
     letter-spacing: 0.04em;
-    line-height: 1.38;
+    line-height: 1.42;
+}
+
+.font-mono {
+    font-family: var(--font-mono);
 }
 
 .container {
@@ -105,16 +140,15 @@ textarea:focus-visible {
     padding: 0 20px;
 }
 
-/* Toggleable subtle blueprint paper halftone/scan grid overlay */
+/* Toggleable subtle blueprint paper halftone grid overlay */
 .crt-overlay {
     position: fixed;
     inset: 0;
-    z-index: 90;
+    z-index: 40;
     pointer-events: none;
-    background-image:
-        radial-gradient(rgba(21, 24, 30, 0.07) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(21, 24, 30, 0.065) 1px, transparent 1px);
     background-size: 6px 6px;
-    opacity: 0.5;
+    opacity: 0.55;
 }
 
 body.crt-off .crt-overlay,
@@ -123,25 +157,25 @@ body.recruiter-mode .crt-overlay {
 }
 
 /* ============================================================================
-   1. INDUSTRIAL SPEC HUD TOPBAR
+   1. SOLID STICKY SPEC HUD TOPBAR (Zero bleed-through)
    ============================================================================ */
 .hud-header {
     position: sticky;
     top: 0;
-    z-index: 60;
-    background: rgba(244, 238, 227, 0.96);
+    z-index: 100;
+    background-color: var(--paper-cream);
     border-bottom: 3px solid var(--carbon);
-    box-shadow: 0 4px 0 rgba(21, 24, 30, 0.14);
+    box-shadow: 0 4px 0 rgba(21, 24, 30, 0.16);
 }
 
 .hud-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     min-height: 68px;
     padding: 10px 20px;
-    max-width: 1160px;
+    max-width: 1240px;
     margin: 0 auto;
 }
 
@@ -150,6 +184,7 @@ body.recruiter-mode .crt-overlay {
     align-items: center;
     gap: 10px;
     min-width: 0;
+    min-height: 44px;
 }
 
 .hud-emblem {
@@ -157,23 +192,27 @@ body.recruiter-mode .crt-overlay {
     height: 38px;
     flex-shrink: 0;
     border: 3px solid var(--carbon);
-    background: var(--red);
+    background: var(--olive);
     box-shadow: 3px 3px 0 var(--carbon);
     display: grid;
     place-items: center;
 }
 
 .hud-pilot-name {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 13px;
+    display: block;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
     color: var(--carbon);
     white-space: nowrap;
 }
 
 .hud-status {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 6px;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     color: var(--red-dark);
@@ -183,6 +222,7 @@ body.recruiter-mode .crt-overlay {
 .status-dot {
     width: 8px;
     height: 8px;
+    flex-shrink: 0;
     background: var(--red);
     border: 1px solid var(--carbon);
     animation: hudPulse 1.4s steps(2, end) infinite;
@@ -204,6 +244,7 @@ body.recruiter-mode .crt-overlay {
     align-items: center;
     min-height: 44px;
     padding: 6px 10px;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     color: var(--ink);
@@ -214,7 +255,7 @@ body.recruiter-mode .crt-overlay {
 
 .hud-nav-link:hover,
 .hud-nav-link:focus-visible {
-    color: var(--red);
+    color: var(--red-dark);
     border-color: var(--carbon);
     background: var(--paper-card);
 }
@@ -233,16 +274,61 @@ body.recruiter-mode .crt-overlay {
     flex-shrink: 0;
 }
 
+/* Header subtle accessible tooltip on hover/focus */
+.has-tip {
+    position: relative;
+}
+
+.has-tip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: max-content;
+    max-width: 240px;
+    padding: 6px 10px;
+    background: var(--carbon);
+    color: #fbf8f1;
+    border: 2px solid var(--amber);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-transform: none;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 120;
+    transition: opacity 0.12s ease;
+}
+
+.has-tip:hover::after,
+.has-tip:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+}
+
 .hud-mobile-drawer {
     border-top: 3px solid var(--carbon);
     background: var(--paper-card);
-    padding: 12px 20px;
+    padding: 12px 16px 16px;
 }
 
 .hud-mobile-drawer-list {
     display: flex;
     flex-direction: column;
     gap: 6px;
+}
+
+.hud-mobile-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px dashed rgba(21, 24, 30, 0.28);
 }
 
 /* ============================================================================
@@ -254,10 +340,13 @@ body.recruiter-mode .crt-overlay {
     justify-content: center;
     gap: 8px;
     min-height: 44px;
+    min-width: 44px;
     padding: 10px 16px;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 11px;
-    line-height: 1.3;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
     text-transform: uppercase;
     cursor: pointer;
     border: 3px solid var(--carbon);
@@ -270,8 +359,8 @@ body.recruiter-mode .crt-overlay {
     transition: transform 0.08s steps(2, end), box-shadow 0.08s steps(2, end), filter 0.1s;
 }
 
-.tac-btn:hover,
-.tac-btn:focus-visible {
+.tac-btn:hover:not(:disabled),
+.tac-btn:focus-visible:not(:disabled) {
     transform: translate(-2px, -2px);
     box-shadow:
         inset 0 3px 0 rgba(255, 255, 255, 0.3),
@@ -280,11 +369,16 @@ body.recruiter-mode .crt-overlay {
     filter: brightness(1.04);
 }
 
-.tac-btn:active {
+.tac-btn:active:not(:disabled) {
     transform: translate(3px, 3px);
     box-shadow:
         inset 0 3px 0 rgba(0, 0, 0, 0.3),
         1px 1px 0 var(--carbon);
+}
+
+.tac-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 .tac-btn--red {
@@ -305,30 +399,22 @@ body.recruiter-mode .crt-overlay {
 .tac-btn--steel {
     background: var(--paper-card);
     color: var(--carbon);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
 }
 
 .tac-btn--dark {
     background: var(--carbon);
     color: var(--paper-card);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
 }
 
 .tac-btn--icon {
-    min-width: 44px;
     padding: 8px 10px;
+    font-size: 12px;
 }
 
 .tac-btn--sm {
     min-height: 44px;
     padding: 8px 12px;
-    font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
-    font-weight: 700;
 }
 
 .tac-panel {
@@ -342,26 +428,23 @@ body.recruiter-mode .crt-overlay {
 .tac-panel--cobalt { border-color: var(--cobalt); box-shadow: 6px 6px 0 var(--cobalt); }
 .tac-panel--amber { border-color: var(--carbon); box-shadow: 6px 6px 0 var(--amber); }
 
-/* Repeating Red-and-Cream Graphic Specimen Barcode Tape Divider */
+/* Repeating Military Diagonal Caution Hazard Tape Divider with Solid Stencil Plates */
 .specimen-tape {
-    height: 28px;
+    min-height: 38px;
     width: 100%;
-    background-color: var(--red);
+    padding: 4px 0;
+    background-color: var(--amber);
     border-top: 3px solid var(--carbon);
     border-bottom: 3px solid var(--carbon);
     overflow: hidden;
     display: flex;
     align-items: center;
     background-image: repeating-linear-gradient(
-        90deg,
-        rgba(251, 248, 241, 0.22) 0px,
-        rgba(251, 248, 241, 0.22) 2px,
-        transparent 2px,
-        transparent 6px,
-        rgba(251, 248, 241, 0.22) 6px,
-        rgba(251, 248, 241, 0.22) 10px,
-        transparent 10px,
-        transparent 22px
+        -45deg,
+        var(--amber) 0px,
+        var(--amber) 12px,
+        #1c2024 12px,
+        #1c2024 24px
     );
 }
 
@@ -373,37 +456,67 @@ body.recruiter-mode .crt-overlay {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
+    gap: 8px;
+}
+
+.specimen-tape-label {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--carbon);
+    color: var(--amber);
+    border: 2px solid var(--amber);
+    font-family: var(--font-mono);
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #fbf8f1;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
 .specimen-tape--cobalt {
-    background-color: var(--cobalt);
+    background-color: var(--steel-blue);
+    background-image: repeating-linear-gradient(
+        -45deg,
+        #33556b 0px,
+        #33556b 12px,
+        #182026 12px,
+        #182026 24px
+    );
+}
+
+.specimen-tape--cobalt .specimen-tape-label {
+    color: #e1ebf2;
+    border-color: #88a8bc;
 }
 
 .specimen-tape--amber {
-    background-color: var(--amber);
+    background-color: var(--olive);
+    background-image: repeating-linear-gradient(
+        -45deg,
+        #565848 0px,
+        #565848 12px,
+        #1c201b 12px,
+        #1c201b 24px
+    );
 }
 
-.specimen-tape--amber .specimen-tape-inner {
-    color: var(--carbon);
+.specimen-tape--amber .specimen-tape-label {
+    color: #fef3c7;
+    border-color: var(--amber);
 }
 
 /* ============================================================================
-   2. HERO — INDUSTRIAL WALKER SPEC POSTER (Ice-Mist Paper + Red Schematics)
+   2. HERO — TACTICAL WAR-MECH FIELD COMMAND POSTER
    ============================================================================ */
 .hero-section {
     position: relative;
     overflow: hidden;
-    padding: 44px 0 56px;
+    padding: 40px 0 52px;
+    scroll-margin-top: 72px;
     background:
-        linear-gradient(rgba(60, 94, 194, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(60, 94, 194, 0.08) 1px, transparent 1px),
-        linear-gradient(180deg, #dff0ee 0%, #e9f3f1 55%, #f4eee3 100%);
+        linear-gradient(rgba(51, 85, 107, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(51, 85, 107, 0.1) 1px, transparent 1px),
+        linear-gradient(180deg, #d7e1e8 0%, #e4ebf0 55%, #e9eef2 100%);
     background-size: 24px 24px, 24px 24px, 100% 100%;
 }
 
@@ -412,10 +525,30 @@ body.recruiter-mode .crt-overlay {
     inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
     pointer-events: none;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    opacity: 0.85;
+    opacity: 0.8;
+}
+
+[data-theme="night"] #radar-canvas {
+    opacity: 0.92;
+}
+
+[data-theme="night"] .hero-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 12, 16, 0.56) 0%,
+        rgba(9, 12, 16, 0.34) 48%,
+        rgba(9, 12, 16, 0.22) 100%
+    );
 }
 
 .hero-grid {
@@ -434,6 +567,7 @@ body.recruiter-mode .crt-overlay {
     background: var(--paper-card);
     border: 2px solid var(--red);
     color: var(--red-dark);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -442,7 +576,7 @@ body.recruiter-mode .crt-overlay {
 
 .hero-title {
     margin: 16px 0 0;
-    font-size: 22px;
+    font-size: 20px;
     color: var(--carbon);
     text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.9);
 }
@@ -467,6 +601,7 @@ body.recruiter-mode .crt-overlay {
     margin-bottom: 10px;
     background: var(--carbon);
     color: var(--amber);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -474,15 +609,16 @@ body.recruiter-mode .crt-overlay {
 
 .dialogue-text {
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
+    line-height: 1.62;
     color: var(--ink);
-    min-height: 3.4em;
+    min-height: 4.8em;
 }
 
 .blink-cursor {
     display: inline-block;
     width: 9px;
-    height: 15px;
+    height: 16px;
     margin-left: 4px;
     vertical-align: -2px;
     background: var(--red);
@@ -501,29 +637,27 @@ body.recruiter-mode .crt-overlay {
     margin-top: 20px;
 }
 
-.hero-links {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-top: 16px;
-    padding: 8px 14px;
-    background: var(--paper-card);
-    border: 2px solid var(--carbon);
-    box-shadow: 3px 3px 0 var(--carbon);
-    font-size: 12px;
+.recruiter-hint {
+    margin: 14px 0 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-muted);
+}
+
+.recruiter-hint-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--cobalt-dark);
     font-weight: 700;
-}
-
-.hero-links a {
-    color: var(--carbon);
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: 3px;
+    cursor: pointer;
 }
 
-.hero-links a:hover { color: var(--red); }
+.recruiter-hint-btn:hover { color: var(--red-dark); }
 
-/* Industrial Walker Schematic Poster Bay (Right Hero Column) */
+/* Industrial Furnaceheart Mech Poster Bay */
 .mech-bay {
     position: relative;
     padding: 14px;
@@ -538,8 +672,9 @@ body.recruiter-mode .crt-overlay {
     justify-content: space-between;
     gap: 8px;
     padding-bottom: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     border-bottom: 2px solid var(--carbon);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     color: var(--red-dark);
@@ -555,32 +690,42 @@ body.recruiter-mode .crt-overlay {
     user-select: none;
 }
 
-.mech-stage-wrap.is-dragging {
-    cursor: grabbing;
+.mech-stage-wrap.is-dragging { cursor: grabbing; }
+
+#mech-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
 }
 
-.mech-stage-wrap:focus-visible {
-    outline: 3px solid var(--red);
-    outline-offset: 2px;
+.mech-stage-caption {
+    margin: 8px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
 }
 
 .mech-deck-controls {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .deck-ctrl-btn {
     min-height: 44px;
-    padding: 6px 4px;
+    padding: 6px 6px;
     background: var(--paper-cream);
     border: 2px solid var(--carbon);
     box-shadow: 2px 2px 0 var(--carbon);
     color: var(--carbon);
-    font-size: 11px;
+    font-family: var(--font-mono);
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     cursor: pointer;
     touch-action: manipulation;
     white-space: nowrap;
@@ -605,14 +750,6 @@ body.recruiter-mode .crt-overlay {
     color: var(--cobalt-dark);
 }
 
-#mech-canvas {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-}
-
 /* Red Technical Blueprint Schematic Stamp overlaid on top-left of Mech poster */
 .mech-schematic-overlay {
     position: absolute;
@@ -621,8 +758,7 @@ body.recruiter-mode .crt-overlay {
     pointer-events: none;
     display: flex;
     align-items: flex-start;
-    gap: 6px;
-    width: 112px;
+    width: 100px;
 }
 
 .mech-schematic-overlay svg {
@@ -638,68 +774,65 @@ body.recruiter-mode .crt-overlay {
 }
 
 .telemetry-cell {
-    padding: 8px 10px;
+    padding: 10px 10px;
     background: var(--paper-cream);
     border: 2px solid var(--carbon);
 }
 
 .telemetry-val {
     display: block;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 13px;
-    color: var(--red);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--red-dark);
 }
 
-.telemetry-val--cobalt { color: var(--cobalt); }
+.telemetry-val--cobalt { color: var(--cobalt-dark); }
 .telemetry-val--amber { color: var(--amber-dark); }
 .telemetry-val--green { color: var(--green); }
 
 .telemetry-lbl {
     display: block;
     margin-top: 4px;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     color: var(--ink-muted);
 }
 
 /* ============================================================================
-   SHARED SECTION STYLING (Light Paper + Dark Carbon Decal Sheet Contrast)
+   SHARED SECTION STYLING
    ============================================================================ */
 .section-block {
-    padding: 68px 0;
+    padding: 64px 0;
     scroll-margin-top: 72px;
 }
 
-.hero-section {
-    scroll-margin-top: 72px;
-}
-
-.section-block--paper {
-    background: var(--paper-cream);
-}
+.section-block--paper { background: var(--paper-cream); }
 
 .section-block--blueprint {
     background:
-        linear-gradient(rgba(60, 94, 194, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(60, 94, 194, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(47, 78, 179, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47, 78, 179, 0.08) 1px, transparent 1px),
         var(--paper-ice);
     background-size: 28px 28px;
 }
 
-/* Iconic Carbon-Black Industrial Spec Sheet Band (for Open Source) */
+/* Dark Carbon Industrial Spec Sheet Band (Open Source) */
 .section-block--carbon {
     background: var(--carbon);
     color: #f4eee3;
 }
 
 .section-block--carbon .section-title { color: #fbf8f1; }
-.section-block--carbon .section-sub { color: #b8c2d0; }
+.section-block--carbon .section-sub { color: #d8e0ea; }
 
 .section-head {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-bottom: 32px;
+    margin-bottom: 30px;
 }
 
 .section-tag {
@@ -709,6 +842,7 @@ body.recruiter-mode .crt-overlay {
     background: var(--red);
     color: #ffffff;
     border: 2px solid var(--carbon);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -720,14 +854,15 @@ body.recruiter-mode .crt-overlay {
 
 .section-title {
     margin: 0;
-    font-size: 20px;
+    font-size: 18px;
     color: var(--carbon);
 }
 
 .section-sub {
     margin: 0;
-    max-width: 640px;
-    font-size: 14px;
+    max-width: 660px;
+    font-size: 16px;
+    line-height: 1.62;
     color: var(--ink-muted);
 }
 
@@ -739,15 +874,18 @@ body.recruiter-mode .crt-overlay {
 
 .filter-tab {
     min-height: 44px;
+    min-width: 44px;
     padding: 8px 14px;
     background: var(--paper-card);
     border: 2px solid var(--carbon);
     color: var(--ink);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     cursor: pointer;
     box-shadow: 3px 3px 0 var(--carbon);
+    touch-action: manipulation;
 }
 
 .filter-tab:hover { background: var(--amber-tint); }
@@ -759,11 +897,12 @@ body.recruiter-mode .crt-overlay {
 }
 
 /* ============================================================================
-   3. PROJECTS — MISSION LOGS (Vermilion Target-Lock Corner Reticles)
+   3. PROJECTS — MISSION LOGS (Equal Height + Orphan Full Width)
    ============================================================================ */
 .missions-grid {
     display: grid;
     gap: 24px;
+    align-items: stretch;
 }
 
 .mission-card {
@@ -771,6 +910,7 @@ body.recruiter-mode .crt-overlay {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    height: 100%;
     padding: 20px;
     background: var(--paper-card);
     border: 3px solid var(--carbon);
@@ -778,7 +918,7 @@ body.recruiter-mode .crt-overlay {
     transition: transform 0.1s steps(2, end), border-color 0.1s steps(2, end);
 }
 
-/* Target-Lock Red Brackets */
+/* Target-Lock Red Corner Reticles */
 .mission-card::before,
 .mission-card::after {
     content: '';
@@ -829,15 +969,18 @@ body.recruiter-mode .crt-overlay {
     margin-bottom: 14px;
     background: var(--paper-cream);
     border: 2px solid var(--carbon);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
 }
 
 .mission-codename { color: var(--cobalt-dark); }
 
+/* Status Badges: MERGED = Green, OPEN = Blue, CLOSED = Gray */
 .status-pill {
     display: inline-block;
     padding: 2px 8px;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -845,14 +988,14 @@ body.recruiter-mode .crt-overlay {
 }
 
 .status-pill--live,
-.badge-open {
-    color: var(--green);
-    background: var(--green-tint);
+.badge-merged {
+    color: #14532d;
+    background: #dcfce7;
 }
 
-.badge-merged {
-    color: #6b21a8;
-    background: #f3e8ff;
+.badge-open {
+    color: #1e3a8a;
+    background: #dbeafe;
 }
 
 .badge-closed {
@@ -866,9 +1009,9 @@ body.recruiter-mode .crt-overlay {
 }
 
 /* High-contrast badge variants inside the Dark Carbon Open-Source Sheet */
-.section-block--carbon .badge-open { color: #4ade80; background: rgba(74, 222, 128, 0.14); }
-.section-block--carbon .badge-merged { color: #d8b4fe; background: rgba(216, 180, 254, 0.16); }
-.section-block--carbon .badge-closed { color: #cbd5e1; background: rgba(203, 213, 225, 0.12); }
+.section-block--carbon .badge-merged { color: #4ade80; background: rgba(74, 222, 128, 0.16); }
+.section-block--carbon .badge-open { color: #60a5fa; background: rgba(96, 165, 250, 0.18); }
+.section-block--carbon .badge-closed { color: #cbd5e1; background: rgba(203, 213, 225, 0.14); }
 .section-block--carbon .badge-reviewed { color: #fbbf24; background: rgba(251, 191, 36, 0.16); }
 
 .mission-thumb {
@@ -879,15 +1022,21 @@ body.recruiter-mode .crt-overlay {
     background: var(--carbon);
 }
 
+.mission-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .mission-thumb--schematic {
     background:
-        linear-gradient(rgba(60, 94, 194, 0.1) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(60, 94, 194, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(47, 78, 179, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47, 78, 179, 0.09) 1px, transparent 1px),
         var(--paper-ice);
     background-size: 16px 16px;
     display: grid;
     place-items: center;
-    padding: 12px;
+    padding: 10px;
 }
 
 .mission-thumb--schematic svg {
@@ -895,29 +1044,58 @@ body.recruiter-mode .crt-overlay {
     height: 100%;
 }
 
-.mission-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
+/* Crisp Mono/Sans Card Titles (no pixel font on cards) */
 .mission-title {
     margin: 0;
-    font-size: 15px;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
     color: var(--carbon);
 }
 
 .mission-summary {
     margin: 10px 0 0;
-    font-size: 13px;
+    font-size: 16px;
+    line-height: 1.6;
     color: var(--ink-muted);
 }
+
+/* Structured Problem -> Built -> Result block */
+.mission-pbr {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    background: var(--paper-cream);
+    border: 2px solid var(--carbon);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.52;
+    color: var(--ink);
+}
+
+.mission-pbr-row {
+    margin: 0;
+}
+
+.mission-pbr-key {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--red-dark);
+    margin-right: 6px;
+}
+
+.mission-pbr-key--built { color: var(--cobalt-dark); }
+.mission-pbr-key--result { color: var(--green); }
 
 .mission-metrics {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 12px;
 }
 
 .mission-metric {
@@ -928,15 +1106,16 @@ body.recruiter-mode .crt-overlay {
 
 .mission-metric strong {
     display: block;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 12px;
-    color: var(--red);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--red-dark);
 }
 
 .mission-metric span {
     display: block;
-    margin-top: 4px;
-    font-size: 12px;
+    margin-top: 2px;
+    font-size: 13px;
     color: var(--ink-muted);
 }
 
@@ -954,6 +1133,7 @@ body.recruiter-mode .crt-overlay {
     align-items: center;
     justify-content: space-between;
     gap: 6px;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     color: var(--cobalt-dark);
@@ -975,14 +1155,17 @@ body.recruiter-mode .crt-overlay {
 }
 
 .sim-btn {
-    min-height: 36px;
-    padding: 4px 10px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
     background: var(--paper-card);
     border: 2px solid var(--carbon);
     color: var(--carbon);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
 .sim-btn.selected {
@@ -1001,6 +1184,7 @@ body.recruiter-mode .crt-overlay {
     padding: 3px 8px;
     background: var(--paper-cream);
     border: 2px solid var(--carbon);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     color: var(--carbon);
@@ -1020,63 +1204,22 @@ body.recruiter-mode .crt-overlay {
    ============================================================================ */
 .oss-group-title {
     margin: 0 0 12px;
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     color: var(--red-dark);
 }
 
 .oss-group-title--muted { color: var(--ink-muted); margin-top: 28px; }
 
 .section-block--carbon .oss-group-title { color: var(--amber); }
-.section-block--carbon .oss-group-title--muted { color: #cbd5e1; }
+.section-block--carbon .oss-group-title--muted { color: #e2e8f0; }
 
 .oss-date {
-    font-size: 12px;
-    color: #cbd5e1;
-}
-
-.oss-row--coursework {
-    background: var(--carbon);
-}
-
-.proof-link {
-    margin-top: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--cobalt-dark);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.proof-link:hover { color: var(--red); }
-
-.recruiter-section .oss-list {
-    border: 3px solid var(--carbon);
-    background: var(--paper-cream);
-    box-shadow: 4px 4px 0 var(--carbon);
-}
-
-.recruiter-section .oss-row {
-    border-bottom-color: rgba(21, 24, 30, 0.22);
-}
-
-.recruiter-section .oss-row:hover {
-    background: var(--paper-card);
-}
-
-.recruiter-section .oss-repo-link {
-    color: var(--carbon);
-}
-
-.recruiter-section .oss-repo-link:hover {
-    color: var(--red);
-}
-
-.recruiter-section .oss-summary {
-    color: var(--ink-muted);
-}
-
-.recruiter-section .oss-date {
-    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #d8e0ea;
 }
 
 .oss-list {
@@ -1094,7 +1237,9 @@ body.recruiter-mode .crt-overlay {
 }
 
 .oss-row:last-child { border-bottom: none; }
-.oss-row:hover { background: #2a303d; }
+.oss-row:hover { background: #29303d; }
+
+.oss-row--coursework { background: var(--carbon); }
 
 .oss-row-head {
     display: flex;
@@ -1104,8 +1249,9 @@ body.recruiter-mode .crt-overlay {
 }
 
 .oss-repo-link {
+    font-family: var(--font-mono);
     font-weight: 700;
-    font-size: 14px;
+    font-size: 15px;
     color: #fbf8f1;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -1114,18 +1260,23 @@ body.recruiter-mode .crt-overlay {
 .oss-repo-link:hover { color: var(--amber); }
 
 .oss-pr-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
     padding: 2px 8px;
     background: var(--carbon);
     border: 2px solid var(--amber);
     color: var(--amber);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
 }
 
 .oss-summary {
-    margin: 4px 0 0;
-    font-size: 13px;
-    color: #cbd5e1;
+    margin: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #e2e8f0;
 }
 
 .oss-row .status-pill {
@@ -1133,15 +1284,22 @@ body.recruiter-mode .crt-overlay {
     align-self: flex-start;
 }
 
-@media (min-width: 768px) {
-    .oss-row .status-pill {
-        align-self: center;
-        white-space: nowrap;
-    }
+/* Recruiter View Light Overrides for Open Source list */
+.recruiter-section .oss-list {
+    border: 3px solid var(--carbon);
+    background: var(--paper-cream);
+    box-shadow: 4px 4px 0 var(--carbon);
 }
 
+.recruiter-section .oss-row { border-bottom-color: rgba(21, 24, 30, 0.22); }
+.recruiter-section .oss-row:hover { background: var(--paper-card); }
+.recruiter-section .oss-repo-link { color: var(--carbon); }
+.recruiter-section .oss-repo-link:hover { color: var(--red-dark); }
+.recruiter-section .oss-summary { color: var(--ink-muted); }
+.recruiter-section .oss-date { color: var(--ink-muted); }
+
 /* ============================================================================
-   5. PILOT DOSSIER & SUBSYSTEM ARMORY
+   5. PILOT DOSSIER & HONEST SKILLS ARMORY
    ============================================================================ */
 .dossier-grid {
     display: grid;
@@ -1156,6 +1314,14 @@ body.recruiter-mode .crt-overlay {
     gap: 16px;
     padding-bottom: 16px;
     border-bottom: 2px dashed rgba(21, 24, 30, 0.35);
+}
+
+.pilot-id-top h3 {
+    margin: 4px 0 0;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--carbon);
 }
 
 .pilot-avatar {
@@ -1178,12 +1344,67 @@ body.recruiter-mode .crt-overlay {
     padding: 8px 10px;
     background: var(--paper-cream);
     border: 2px solid var(--carbon);
+    font-family: var(--font-mono);
     font-size: 12px;
 }
 
 .pilot-stat span { display: block; color: var(--ink-muted); }
-.pilot-stat strong { color: var(--red-dark); }
+.pilot-stat strong { color: var(--red-dark); font-size: 13px; }
 
+.about-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.62;
+    color: var(--ink);
+}
+
+.about-copy p { margin: 0; }
+
+.proof-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.proof-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.proof-card h4 {
+    margin: 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--carbon);
+}
+
+.proof-card p {
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+}
+
+.proof-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cobalt-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.proof-link:hover { color: var(--red-dark); }
+
+/* Honest Skills Grid (Daily use / Comfortable / Learning + Used in) */
 .armory-grid {
     display: grid;
     gap: 20px;
@@ -1194,50 +1415,53 @@ body.recruiter-mode .crt-overlay {
 
 .armory-card h3 {
     margin: 0 0 14px;
-    font-size: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--carbon);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
     color: var(--cobalt-dark);
 }
 
-.skill-row {
+.skill-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(21, 24, 30, 0.25);
+}
+
+.skill-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.skill-item-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 8px 0;
-    border-bottom: 1px dashed rgba(21, 24, 30, 0.25);
-    font-size: 13px;
+    gap: 8px;
+}
+
+.skill-name {
+    font-family: var(--font-mono);
+    font-size: 14px;
     font-weight: 700;
+    color: var(--carbon);
 }
 
-.skill-row:last-child { border-bottom: none; }
-
-.power-cells {
-    display: inline-flex;
-    gap: 3px;
-    flex-shrink: 0;
+.skill-level {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 2px solid currentColor;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-.power-cell {
-    width: 12px;
-    height: 14px;
-    background: var(--paper-cream);
-    border: 2px solid var(--carbon);
-}
+.skill-level--daily { color: #14532d; background: #dcfce7; }
+.skill-level--comfortable { color: #1e3a8a; background: #dbeafe; }
+.skill-level--learning { color: #854d0e; background: #fef5e1; }
 
-.power-cell.on { background: var(--red); }
-.power-cell.on--amber { background: var(--amber); }
-.power-cell.on--cobalt { background: var(--cobalt); }
-
-.proof-grid {
-    display: grid;
-    gap: 16px;
-}
-
-.proof-card {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+.skill-used-in {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: var(--ink-muted);
 }
 
 /* ============================================================================
@@ -1251,10 +1475,10 @@ body.recruiter-mode .crt-overlay {
             circle at 50% 10%,
             transparent 0px,
             transparent 34px,
-            rgba(240, 160, 22, 0.22) 34px,
-            rgba(240, 160, 22, 0.22) 42px
+            rgba(51, 85, 107, 0.14) 34px,
+            rgba(51, 85, 107, 0.14) 40px
         ),
-        linear-gradient(180deg, #f6f0e4 0%, #e7edf8 100%);
+        linear-gradient(180deg, #e5ebf0 0%, #d5dfe6 100%);
 }
 
 .comms-wrap {
@@ -1287,7 +1511,7 @@ body.recruiter-mode .crt-overlay {
 .comms-direct .tac-btn--steel {
     background: var(--carbon-soft);
     color: #fbf8f1;
-    border-color: #64748b;
+    border-color: #94a3b8;
     box-shadow: 3px 3px 0 #080a0c;
 }
 
@@ -1306,6 +1530,7 @@ body.recruiter-mode .crt-overlay {
 }
 
 .comms-email-link {
+    font-family: var(--font-mono);
     font-size: 15px;
     font-weight: 700;
     color: var(--amber);
@@ -1326,7 +1551,8 @@ body.recruiter-mode .crt-overlay {
 .field-label {
     display: block;
     margin-bottom: 6px;
-    font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 13px;
     font-weight: 700;
     color: var(--cobalt-dark);
     text-transform: uppercase;
@@ -1334,31 +1560,48 @@ body.recruiter-mode .crt-overlay {
 
 .tac-input {
     width: 100%;
+    min-height: 44px;
     padding: 11px 12px;
     background: #ffffff;
     border: 2px solid var(--carbon);
     color: var(--carbon);
-    font-size: 14px;
+    font-family: var(--font-sans);
+    font-size: 16px;
     box-shadow: inset 2px 2px 0 rgba(21, 24, 30, 0.08);
 }
 
 .tac-input:focus {
     border-color: var(--cobalt);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(60, 94, 194, 0.22);
+    box-shadow: 0 0 0 3px rgba(47, 78, 179, 0.22);
 }
 
 .tac-input.invalid { border-color: var(--red); }
 
 .field-error {
     display: none;
-    margin-top: 6px;
-    font-size: 12px;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
     font-weight: 700;
     color: var(--red-dark);
 }
 
-.field-error.show { display: block; }
+.field-error.show { display: flex; }
+
+.form-status {
+    display: none;
+    padding: 12px 14px;
+    border: 2px solid var(--carbon);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.form-status.show { display: block; }
+.form-status--ok { background: var(--green-tint); border-color: var(--green); color: #14532d; }
+.form-status--err { background: var(--red-tint); border-color: var(--red); color: var(--red-dark); }
 
 /* ============================================================================
    RECRUITER / PLAIN VIEW
@@ -1406,7 +1649,7 @@ body.recruiter-mode *::after {
 .modal-box {
     width: 100%;
     max-width: 680px;
-    max-height: 88vh;
+    max-height: 88dvh;
     overflow-y: auto;
     padding: 22px;
     background: var(--paper-card);
@@ -1423,6 +1666,14 @@ body.recruiter-mode *::after {
     border-bottom: 2px solid var(--carbon);
 }
 
+.modal-head h3 {
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--carbon);
+}
+
 .debrief-block {
     margin-top: 12px;
     padding: 12px 14px;
@@ -1436,6 +1687,7 @@ body.recruiter-mode *::after {
 
 .debrief-label {
     display: block;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     color: var(--carbon);
@@ -1443,7 +1695,12 @@ body.recruiter-mode *::after {
     margin-bottom: 4px;
 }
 
-.debrief-block p { margin: 0; font-size: 13px; color: var(--ink); }
+.debrief-block p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.58;
+    color: var(--ink);
+}
 
 /* Toast */
 #toast {
@@ -1459,6 +1716,7 @@ body.recruiter-mode *::after {
     border: 3px solid var(--amber);
     box-shadow: 5px 5px 0 var(--carbon);
     color: #fbf8f1;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     transform: translateY(24px);
@@ -1473,8 +1731,9 @@ body.recruiter-mode *::after {
 .site-footer {
     padding: 28px 0;
     background: var(--carbon);
-    color: #cbd5e1;
+    color: #e2e8f0;
     border-top: 4px solid var(--red);
+    font-family: var(--font-mono);
     font-size: 12px;
 }
 
@@ -1488,18 +1747,823 @@ body.recruiter-mode *::after {
 }
 
 .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 700; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .footer-links a:hover { color: var(--amber); }
 
+.tac-btn--night-active {
+    background: #3b3e32;
+    color: #f5b82e;
+    border-color: #f5b82e;
+    box-shadow: 4px 4px 0 #090c0e;
+}
+
 /* ============================================================================
-   RESPONSIVE BREAKPOINTS (375px / 768px / 1024px / 1440px)
+   NIGHT OPS — WARFRONT TACTICAL DARK THEME (Smoked Gunmetal + Olive + Amber)
+   WCAG AA+ >= 4.5:1 Verified across every surface
+   ============================================================================ */
+[data-theme="night"] {
+    --paper-cream: #121619;
+    --paper-ice: #181e23;
+    --paper-card: #1f262c;
+    --olive: #4a4d3f;
+    --olive-dark: #2c2f26;
+    --steel-blue: #4c6b7e;
+    --carbon: #090c0e;
+    --carbon-soft: #171c21;
+    --steel: #687784;
+    --red: #d9480f;
+    --red-dark: #fb923c;
+    --red-tint: #381e14;
+    --cobalt: #5c7d91;
+    --cobalt-dark: #9ec5db;
+    --cobalt-tint: #1b2730;
+    --amber: #f5b82e;
+    --amber-dark: #f5b82e;
+    --amber-tint: #332a14;
+    --green: #4ade80;
+    --green-tint: rgba(74, 222, 128, 0.16);
+    --ink: #edf2f6;
+    --ink-muted: #b8cad6;
+}
+
+[data-theme="night"] a:focus-visible,
+[data-theme="night"] button:focus-visible,
+[data-theme="night"] input:focus-visible,
+[data-theme="night"] textarea:focus-visible,
+[data-theme="night"] [tabindex]:focus-visible {
+    outline: 3px solid #f5b82e;
+    outline-offset: 2px;
+}
+
+[data-theme="night"] .hud-header {
+    background-color: #121619;
+    border-bottom-color: #5c7d91;
+    box-shadow: 0 4px 0 #090c0e;
+}
+
+[data-theme="night"] .hud-pilot-name { color: #edf2f6; }
+[data-theme="night"] .hud-status { color: #f5b82e; }
+[data-theme="night"] .hud-nav-link { color: #b8cad6; }
+[data-theme="night"] .hud-nav-link:hover,
+[data-theme="night"] .hud-nav-link:focus-visible {
+    color: #f5b82e;
+    background: #1f262c;
+    border-color: #7c97a8;
+}
+
+[data-theme="night"] .hud-nav-link.active {
+    background: #c2410c;
+    color: #ffffff;
+    border-color: #f5b82e;
+}
+
+[data-theme="night"] .tac-btn {
+    border-color: #7c97a8;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+        4px 4px 0 #090c0e;
+}
+
+[data-theme="night"] .tac-btn--red { background: #c2410c; color: #ffffff; border-color: #f5b82e; }
+[data-theme="night"] .tac-btn--cobalt { background: #26465c; color: #ffffff; border-color: #9ec5db; }
+[data-theme="night"] .tac-btn--amber { background: #f5b82e; color: #121619; border-color: #090c0e; }
+[data-theme="night"] .tac-btn--steel { background: #262c28; color: #edf2f6; }
+[data-theme="night"] .tac-btn--steel:hover { color: #f5b82e; border-color: #f5b82e; }
+
+[data-theme="night"] .hero-section {
+    background:
+        linear-gradient(rgba(124, 151, 168, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 151, 168, 0.1) 1px, transparent 1px),
+        linear-gradient(180deg, #101417 0%, #171d22 58%, #1e252b 100%);
+    background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+[data-theme="night"] .hero-kicker {
+    background: #262a23;
+    border-color: #f5b82e;
+    color: #f5b82e;
+    box-shadow: 3px 3px 0 #090c0e;
+}
+
+[data-theme="night"] .hero-title {
+    color: #edf2f6;
+    text-shadow: 3px 3px 0 #090c0e;
+}
+
+[data-theme="night"] .hero-title .accent-red { color: #fb923c; }
+[data-theme="night"] .hero-title .accent-cobalt { color: #9ec5db; }
+
+[data-theme="night"] .dialogue-box {
+    background: #1b2126;
+    border-color: #7c97a8;
+    box-shadow: inset 0 0 0 2px #2c3128, 6px 6px 0 #090c0e;
+}
+
+[data-theme="night"] .dialogue-speaker { background: #090c0e; color: #f5b82e; }
+[data-theme="night"] .dialogue-text { color: #edf2f6; }
+[data-theme="night"] .recruiter-hint { color: #b8cad6; }
+[data-theme="night"] .recruiter-hint-btn { color: #f5b82e; }
+
+[data-theme="night"] .mech-bay,
+[data-theme="night"] .tac-panel,
+[data-theme="night"] .mission-card,
+[data-theme="night"] .modal-box {
+    background: #1f262c;
+    border-color: #6b8496;
+    box-shadow: 6px 6px 0 #090c0e;
+}
+
+[data-theme="night"] .mech-bay-bar {
+    color: #f5b82e;
+    border-bottom-color: #5c7d91;
+}
+
+[data-theme="night"] .mech-stage-wrap {
+    border-color: #6b8496;
+    background: #101417;
+}
+
+[data-theme="night"] .deck-ctrl-btn {
+    background: #252922;
+    color: #edf2f6;
+    border-color: #687784;
+    box-shadow: 2px 2px 0 #090c0e;
+}
+
+[data-theme="night"] .deck-ctrl-btn--accent {
+    background: #223542;
+    color: #9ec5db;
+}
+
+[data-theme="night"] .deck-ctrl-btn:hover,
+[data-theme="night"] .deck-ctrl-btn:focus-visible {
+    background: #332a14;
+    color: #f5b82e;
+    border-color: #f5b82e;
+}
+
+[data-theme="night"] .deck-ctrl-btn:active,
+[data-theme="night"] .deck-ctrl-btn.active {
+    background: #c2410c;
+    color: #ffffff;
+}
+
+[data-theme="night"] .telemetry-cell,
+[data-theme="night"] .mission-header,
+[data-theme="night"] .mission-pbr,
+[data-theme="night"] .mission-metric,
+[data-theme="night"] .pilot-stat,
+[data-theme="night"] .tech-chip,
+[data-theme="night"] .debrief-block {
+    background: #151b20;
+    border-color: #5c7d91;
+    color: #edf2f6;
+}
+
+[data-theme="night"] .mission-codename { color: #9ec5db; }
+[data-theme="night"] .mission-title,
+[data-theme="night"] .pilot-id-top h3,
+[data-theme="night"] .proof-card h4,
+[data-theme="night"] .skill-name,
+[data-theme="night"] .modal-head h3,
+[data-theme="night"] .debrief-label { color: #edf2f6; }
+[data-theme="night"] .armory-card h3 { color: #f5b82e; border-bottom-color: #5c7d91; }
+[data-theme="night"] .section-title { color: #edf2f6; }
+[data-theme="night"] .mission-pbr-key { color: #fb923c; }
+[data-theme="night"] .mission-pbr-key--built { color: #9ec5db; }
+[data-theme="night"] .mission-pbr-key--result { color: #4ade80; }
+[data-theme="night"] .mission-metric strong { color: #f5b82e; }
+[data-theme="night"] .pilot-stat strong { color: #f5b82e; }
+[data-theme="night"] .proof-link { color: #f5b82e; }
+[data-theme="night"] .proof-link:hover { color: #fb923c; }
+
+[data-theme="night"] .filter-tab {
+    background: #151b20;
+    color: #edf2f6;
+    border-color: #5c7d91;
+    box-shadow: 3px 3px 0 #090c0e;
+}
+
+[data-theme="night"] .filter-tab:hover { background: #262a23; color: #f5b82e; }
+[data-theme="night"] .filter-tab.active { background: #c2410c; color: #ffffff; border-color: #f5b82e; }
+
+[data-theme="night"] .status-pill--live,
+[data-theme="night"] .badge-merged,
+[data-theme="night"] .skill-level--daily {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.16);
+}
+
+[data-theme="night"] .badge-open,
+[data-theme="night"] .skill-level--comfortable {
+    color: #9ec5db;
+    background: rgba(92, 125, 145, 0.25);
+}
+
+[data-theme="night"] .badge-closed {
+    color: #cbd5e1;
+    background: rgba(203, 213, 225, 0.16);
+}
+
+[data-theme="night"] .badge-reviewed,
+[data-theme="night"] .skill-level--learning {
+    color: #f5b82e;
+    background: #332a14;
+}
+
+[data-theme="night"] .section-tag { border-color: #f5b82e; box-shadow: 3px 3px 0 #090c0e; }
+[data-theme="night"] .section-tag--cobalt { background: #243847; color: #9ec5db; }
+[data-theme="night"] .section-tag--amber { background: #f5b82e; color: #121619; }
+
+[data-theme="night"] .specimen-tape {
+    border-color: #090c0e;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        #b87d14 0px,
+        #b87d14 12px,
+        #121619 12px,
+        #121619 24px
+    );
+}
+[data-theme="night"] .specimen-tape--cobalt {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        #33556b 0px,
+        #33556b 12px,
+        #0f1418 12px,
+        #0f1418 24px
+    );
+}
+[data-theme="night"] .specimen-tape--amber {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        #4a4d3f 0px,
+        #4a4d3f 12px,
+        #121512 12px,
+        #121512 24px
+    );
+}
+[data-theme="night"] .specimen-tape-label { background: #090c0e; color: #f5b82e; }
+
+[data-theme="night"] .section-block--paper { background: #14191e; }
+[data-theme="night"] .section-block--carbon { background: #0d1114; }
+[data-theme="night"] .section-block--blueprint {
+    background:
+        linear-gradient(rgba(124, 151, 168, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 151, 168, 0.1) 1px, transparent 1px),
+        #171e24;
+    background-size: 28px 28px;
+}
+
+[data-theme="night"] .oss-list { border-color: #5c7d91; background: #171d22; }
+[data-theme="night"] .oss-row:hover { background: #222b33; }
+[data-theme="night"] .oss-group-title { color: #f5b82e; }
+[data-theme="night"] .oss-pr-chip { border-color: #f5b82e; color: #f5b82e; background: #0f1417; }
+
+[data-theme="night"] .sim-widget { background: #151b20; border-color: #6b8496; }
+[data-theme="night"] .sim-widget-top { color: #9ec5db; }
+[data-theme="night"] .sim-btn { background: #262c28; color: #edf2f6; border-color: #5c7d91; }
+[data-theme="night"] .sim-btn.selected { background: #f5b82e; color: #121619; border-color: #090c0e; }
+
+[data-theme="night"] .comms-section {
+    background:
+        repeating-radial-gradient(
+            circle at 50% 10%,
+            transparent 0px,
+            transparent 34px,
+            rgba(245, 184, 46, 0.11) 34px,
+            rgba(245, 184, 46, 0.11) 40px
+        ),
+        linear-gradient(180deg, #101417 0%, #1d252b 100%);
+}
+
+[data-theme="night"] .comms-direct {
+    background: #0b0f12;
+    border-color: #6b8496;
+    box-shadow: 6px 6px 0 #c2410c;
+}
+
+[data-theme="night"] .field-label { color: #f5b82e; }
+[data-theme="night"] .tac-input {
+    background: #101417;
+    border-color: #6b8496;
+    color: #edf2f6;
+}
+[data-theme="night"] .tac-input::placeholder { color: #8da2b0; }
+[data-theme="night"] .tac-input:focus {
+    border-color: #f5b82e;
+    box-shadow: 0 0 0 3px rgba(245, 184, 46, 0.25);
+}
+
+[data-theme="night"] .form-status--ok { background: #132c20; border-color: #4ade80; color: #dcfce7; }
+[data-theme="night"] .form-status--err { background: #381e14; border-color: #fb923c; color: #ffedd5; }
+
+[data-theme="night"] .mission-thumb--schematic {
+    background:
+        linear-gradient(rgba(51, 85, 107, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(51, 85, 107, 0.1) 1px, transparent 1px),
+        #e4ebf0;
+    background-size: 16px 16px;
+}
+
+[data-theme="night"] .recruiter-section {
+    background: #121619;
+    border-bottom-color: #5c7d91;
+}
+
+[data-theme="night"] .recruiter-section .oss-list {
+    background: #171d22;
+    border-color: #5c7d91;
+}
+
+[data-theme="night"] .recruiter-section .oss-repo-link { color: #edf2f6; }
+[data-theme="night"] .recruiter-section .oss-summary { color: #b8cad6; }
+[data-theme="night"] .recruiter-section .oss-row:hover { background: #222b33; }
+
+[data-theme="night"] .debrief-block--red { background: #381e14; border-left-color: #fb923c; }
+[data-theme="night"] .debrief-block--amber { background: #2c2a1a; border-left-color: #f5b82e; }
+
+[data-theme="night"] .site-footer {
+    background: #0a0d10;
+    border-top-color: #c2410c;
+    color: #b8cad6;
+}
+
+/* ============================================================================
+   NIGHT OPS — PATROL STRIP, HORIZON TRIM & SPRITE-SHEET ICONS
+   ============================================================================ */
+.night-patrol-strip {
+    display: none;
+    width: 100%;
+    height: 76px;
+    background: #12173d;
+    border-top: 3px solid #0b0e29;
+    border-bottom: 3px solid #0b0e29;
+    overflow: hidden;
+}
+
+html[data-theme="night"] .night-patrol-strip {
+    display: block;
+}
+
+body.recruiter-mode .night-patrol-strip {
+    display: none !important;
+}
+
+#patrol-canvas {
+    width: 100%;
+    height: 76px;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Low-contrast horizon silhouette trim at top of #opensource and <footer> */
+.horizon-trim-wrap {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 40px;
+    margin-bottom: -1px;
+    overflow: hidden;
+    background: #12173d;
+    pointer-events: none;
+}
+
+html[data-theme="night"] .horizon-trim-wrap {
+    display: block;
+}
+
+body.recruiter-mode .horizon-trim-wrap {
+    display: none !important;
+}
+
+.horizon-trim-canvas {
+    width: 100%;
+    height: 40px;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Sprite-sheet sliced icons (2x integer scale from single 128x256 sheet when licensed; CSS fallback otherwise) */
+.section-tag-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sprite-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Decorative Night-only icons (hidden in Day mode so Day layout stays untouched) */
+.sprite-icon--terminal,
+.sprite-icon--hvac {
+    display: none;
+}
+
+html[data-theme="night"] .sprite-icon--terminal {
+    display: inline-flex;
+    width: 16px;
+    height: 24px;
+    border: 2px solid #909edd;
+    background: #3c2c68;
+    box-shadow: inset 0 -6px 0 #1b214f;
+}
+
+html[data-theme="night"] .sprite-icon--hvac {
+    display: inline-flex;
+    width: 26px;
+    height: 22px;
+    border: 2px solid #909edd;
+    background: repeating-linear-gradient(90deg, #293268 0 10px, #12173d 10px 12px);
+}
+
+/* Licensed 2x integer sprite slice overrides (loaded ONLY when Night + ASSET_LICENSE_CONFIRMED = true) */
+html[data-theme="night"][data-night-assets="licensed"] .sprite-icon--terminal {
+    width: 24px;
+    height: 48px;
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+    background-image: var(--night-tileset-url);
+    background-repeat: no-repeat;
+    background-size: 256px 512px;
+    background-position: -228px -328px;
+}
+
+html[data-theme="night"][data-night-assets="licensed"] .sprite-icon--hvac {
+    width: 52px;
+    height: 56px;
+    border: none;
+    background-color: transparent;
+    background-image: var(--night-tileset-url);
+    background-repeat: no-repeat;
+    background-size: 256px 512px;
+    background-position: -70px -322px;
+}
+
+/* Red "!" alert icon for inline form errors & error toast (with plain CSS fallback) */
+.sprite-icon--alert {
+    width: 20px;
+    height: 20px;
+    background: var(--red);
+    color: #ffffff;
+    border: 2px solid var(--carbon);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.sprite-icon--alert::before {
+    content: '!';
+}
+
+html[data-theme="night"][data-night-assets="licensed"] .sprite-icon--alert {
+    width: 24px;
+    height: 22px;
+    border: none;
+    background-color: transparent;
+    background-image: var(--night-tileset-url);
+    background-repeat: no-repeat;
+    background-size: 256px 512px;
+    background-position: -100px -388px;
+}
+
+html[data-theme="night"][data-night-assets="licensed"] .sprite-icon--alert::before {
+    content: '';
+}
+
+#toast.is-error {
+    border-color: var(--red);
+}
+
+#toast .toast-alert-icon {
+    display: none;
+}
+
+#toast.is-error .toast-alert-icon {
+    display: inline-flex;
+}
+
+#toast.is-error .status-dot {
+    display: none;
+}
+
+/* ============================================================================
+   PILOT FRAME: DEATH'S HEAD (Gated Lancer Fan Tribute Card inside #armory)
+   ============================================================================ */
+.lancer-card {
+    margin-top: 28px;
+    padding: 20px;
+}
+
+.lancer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--carbon);
+}
+
+[data-theme="night"] .lancer-head {
+    border-bottom-color: #5c7d91;
+}
+
+.lancer-title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.lancer-title {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.lancer-ssc-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--cobalt);
+    color: #ffffff;
+    border: 2px solid var(--carbon);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+[data-theme="night"] .lancer-ssc-tag {
+    background: #243847;
+    color: #9ec5db;
+    border-color: #7c97a8;
+}
+
+.lancer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.lancer-intro-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+@media (min-width: 640px) {
+    .lancer-intro-row {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.lancer-emblem {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--paper-cream);
+    border: 3px solid var(--carbon);
+    box-shadow: 4px 4px 0 var(--cobalt);
+}
+
+[data-theme="night"] .lancer-emblem {
+    background: #121619;
+    border-color: #7c97a8;
+    box-shadow: 4px 4px 0 #090c0e;
+}
+
+.lancer-reticle-frame { fill: #14181c; }
+[data-theme="night"] .lancer-reticle-frame { fill: #9ec5db; }
+
+.lancer-emblem img,
+.lancer-emblem svg {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Subtle reticle lock-on interaction on hover/focus (disabled in reduced motion) */
+.lancer-reticle-corner {
+    transition: transform 0.14s steps(2, end);
+}
+
+.lancer-reticle-core {
+    transition: fill 0.14s steps(2, end);
+}
+
+.lancer-card:hover .lancer-reticle-tl,
+.lancer-card:focus-within .lancer-reticle-tl { transform: translate(1px, 1px); }
+.lancer-card:hover .lancer-reticle-tr,
+.lancer-card:focus-within .lancer-reticle-tr { transform: translate(-1px, 1px); }
+.lancer-card:hover .lancer-reticle-bl,
+.lancer-card:focus-within .lancer-reticle-bl { transform: translate(1px, -1px); }
+.lancer-card:hover .lancer-reticle-br,
+.lancer-card:focus-within .lancer-reticle-br { transform: translate(-1px, -1px); }
+.lancer-card:hover .lancer-reticle-core,
+.lancer-card:focus-within .lancer-reticle-core { fill: var(--amber); }
+
+.lancer-tagline {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cobalt-dark);
+}
+
+.lancer-paraphrase {
+    margin: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.58;
+    color: var(--ink);
+}
+
+.lancer-metaphor-box {
+    padding: 14px 16px;
+    background: var(--paper-cream);
+    border: 2px solid var(--carbon);
+}
+
+[data-theme="night"] .lancer-metaphor-box {
+    background: #151b20;
+    border-color: #5c7d91;
+}
+
+.lancer-metaphor-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.lancer-metaphor-title {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.lancer-metaphor-disclaimer {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.lancer-bars {
+    display: grid;
+    gap: 12px;
+}
+
+@media (min-width: 640px) {
+    .lancer-bars {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.lancer-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.lancer-bar-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.lancer-bar-level { color: var(--cobalt-dark); }
+
+.lancer-bar-track {
+    height: 10px;
+    width: 100%;
+    background: var(--paper-card);
+    border: 2px solid var(--carbon);
+    overflow: hidden;
+}
+
+[data-theme="night"] .lancer-bar-track {
+    background: #101417;
+    border-color: #687784;
+}
+
+.lancer-bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--cobalt);
+}
+
+.lancer-bar-fill--amber { background: var(--amber); }
+.lancer-bar-fill--red { background: var(--red); }
+
+.lancer-bar-note {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+}
+
+.lancer-core-line {
+    margin: 0;
+    padding: 10px 14px;
+    background: var(--amber-tint);
+    border: 2px solid var(--carbon);
+    border-left: 5px solid var(--red);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink);
+}
+
+[data-theme="night"] .lancer-core-line {
+    background: #2c2a1a;
+    border-color: #5c7d91;
+    border-left-color: #fb923c;
+}
+
+.lancer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 2px dashed rgba(20, 24, 28, 0.3);
+}
+
+[data-theme="night"] .lancer-actions {
+    border-top-color: rgba(184, 202, 214, 0.25);
+}
+
+.lancer-tribute-note {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+}
+
+/* Plain View toggle + Recruiter Mode: strip all decorative graphics & bar meters */
+.lancer-card--plain .lancer-decorative,
+body.recruiter-mode .lancer-decorative {
+    display: none !important;
+}
+
+.lancer-footer-note {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(226, 232, 240, 0.28);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    text-align: center;
+}
+
+@media (min-width: 640px) {
+    .lancer-footer-note {
+        text-align: left;
+    }
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS (320px / 375px / 768px / 1024px / 1440px)
    ============================================================================ */
 .hide-xs { display: none; }
+.hide-md { display: none; }
+
+@media (min-width: 420px) {
+    .mech-deck-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 @media (min-width: 640px) {
     .hide-xs { display: inline-flex; }
-    .mech-schematic-overlay { width: 128px; left: 10px; top: 10px; }
-    .hero-title { font-size: 28px; }
-    .section-title { font-size: 23px; }
+    .mech-schematic-overlay { width: 124px; left: 10px; top: 10px; }
+    .hero-title { font-size: 26px; }
+    .section-title { font-size: 22px; }
     .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer-inner { flex-direction: row; text-align: left; }
@@ -1507,7 +2571,15 @@ body.recruiter-mode *::after {
 
 @media (min-width: 768px) {
     .missions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .armory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mission-card--full { grid-column: 1 / -1; }
+    .mission-card--full .mission-card-body {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 22px;
+        align-items: start;
+    }
+    .mission-card--full .mission-thumb { margin-bottom: 0; }
+    .armory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .section-head--row {
         flex-direction: row;
         align-items: flex-end;
@@ -1518,22 +2590,54 @@ body.recruiter-mode *::after {
         align-items: center;
         justify-content: space-between;
     }
+    .oss-row .status-pill {
+        align-self: center;
+        white-space: nowrap;
+    }
 }
 
 @media (min-width: 1024px) {
     .hud-nav { display: flex; }
+    .hud-nav-link { padding: 6px 6px; font-size: 11px; }
+    .hud-actions { gap: 6px; }
+    .hud-actions .tac-btn--sm,
+    .hud-actions .tac-btn--icon { padding: 8px 8px; font-size: 11px; }
+    .hud-brand .hide-xs { display: none; }
     .mobile-only { display: none !important; }
-    .hero-grid { grid-template-columns: 1.15fr 1fr; }
-    .hero-title { font-size: 31px; }
+    .hero-grid { grid-template-columns: 1.12fr 1fr; }
+    .hero-title { font-size: 28px; }
     .dossier-grid { grid-template-columns: 5fr 7fr; }
+    .armory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1220px) {
+    .hide-md { display: inline; }
+    .hud-status { display: flex; }
+    .hud-brand .hide-xs { display: inline; }
+    .hud-nav-link { padding: 6px 8px; font-size: 12px; }
+    .hud-actions { gap: 8px; }
+    .hud-actions .tac-btn--sm,
+    .hud-actions .tac-btn--icon { padding: 8px 10px; font-size: 12px; }
 }
 
 @media (max-width: 639px) {
-    body { font-size: 13px; }
-    .hud-inner { padding: 10px 14px; gap: 8px; }
-    .hud-pilot-name { font-size: 11px; }
+    .container { padding: 0 14px; }
+    .hud-inner { padding: 8px 14px; gap: 6px; }
+    .hud-pilot-name { font-size: 13px; }
     .hud-status { display: none; }
-    .hud-actions .tac-btn--sm { padding: 8px 10px; font-size: 11px; }
+    .hud-actions .tac-btn--sm { padding: 8px 10px; font-size: 12px; }
+    .specimen-tape-inner { padding: 0 14px; }
+}
+
+@media (max-width: 359px) {
+    .hud-emblem { width: 32px; height: 32px; }
+    .hud-pilot-name { font-size: 12px; }
+    .hud-actions { gap: 4px; }
+    .hud-actions .tac-btn--sm,
+    .hud-actions .tac-btn--icon { padding: 6px 8px; font-size: 11px; }
+    .hero-title { font-size: 17px; }
+    .section-title { font-size: 16px; }
+    .mech-bay { padding: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
