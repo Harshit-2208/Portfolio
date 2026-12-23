@@ -140,6 +140,10 @@ textarea:focus-visible,
     padding: 0 20px;
 }
 
+.container--missions {
+    max-width: 1280px;
+}
+
 /* Toggleable subtle blueprint paper halftone grid overlay */
 .crt-overlay {
     position: fixed;
@@ -154,6 +158,28 @@ textarea:focus-visible,
 body.crt-off .crt-overlay,
 body.recruiter-mode .crt-overlay {
     display: none !important;
+}
+
+/* Full-viewport Furnaceheart flight overlay (flies in front of portfolio to every mission) */
+.flying-mech-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100svh;
+    z-index: 65;
+    pointer-events: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+body.recruiter-mode .flying-mech-canvas {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flying-mech-canvas {
+        display: none !important;
+    }
 }
 
 /* ============================================================================
@@ -534,7 +560,7 @@ body.recruiter-mode .crt-overlay {
 }
 
 [data-theme="night"] #radar-canvas {
-    opacity: 0.92;
+    opacity: 0.96;
 }
 
 [data-theme="night"] .hero-section::after {
@@ -545,9 +571,9 @@ body.recruiter-mode .crt-overlay {
     pointer-events: none;
     background: linear-gradient(
         180deg,
-        rgba(9, 12, 16, 0.56) 0%,
-        rgba(9, 12, 16, 0.34) 48%,
-        rgba(9, 12, 16, 0.22) 100%
+        rgba(0, 1, 2, 0.40) 0%,
+        rgba(0, 1, 2, 0.22) 52%,
+        rgba(0, 1, 2, 0.14) 100%
     );
 }
 
@@ -897,12 +923,237 @@ body.recruiter-mode .crt-overlay {
 }
 
 /* ============================================================================
-   3. PROJECTS — MISSION LOGS (Equal Height + Orphan Full Width)
+   3. PROJECTS — MISSION LOGS (Central Big Robo Hub + Radial Deployed Projects)
    ============================================================================ */
 .missions-grid {
     display: grid;
     gap: 24px;
     align-items: stretch;
+}
+
+/* Central Big Robo Command Hub inside 02 // MISSION LOGS */
+.missions-robo-hub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    background: var(--paper-card);
+    border: 3px solid var(--carbon);
+    box-shadow: 6px 6px 0 var(--carbon);
+}
+
+[data-theme="night"] .missions-robo-hub {
+    background: linear-gradient(180deg, #071029 0%, #0b173a 58%, #071029 100%);
+    border-color: #36ADD9;
+    box-shadow:
+        inset 0 0 0 2px #102156,
+        0 0 24px rgba(54, 173, 217, 0.16),
+        6px 6px 0 #000102;
+}
+
+.missions-robo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--carbon);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+[data-theme="night"] .missions-robo-head {
+    border-bottom-color: #2647AA;
+    color: #36ADD9;
+}
+
+.missions-robo-stage {
+    position: relative;
+    width: 100%;
+    max-width: 248px;
+    margin: 0 auto;
+    aspect-ratio: 3 / 4;
+    border: 3px solid var(--carbon);
+    background: #000102;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+[data-theme="night"] .missions-robo-stage {
+    border-color: #2647AA;
+    box-shadow: inset 0 0 18px rgba(54, 173, 217, 0.18);
+}
+
+#missions-robo-canvas {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Directional Tactical Conduit Stubs linking Big Robo to surrounding projects (desktop) */
+.robo-conduit {
+    display: none;
+    position: absolute;
+    background: var(--cobalt);
+    border: 2px solid var(--carbon);
+    pointer-events: none;
+    z-index: 3;
+    transition: background-color 0.12s steps(2, end), box-shadow 0.12s steps(2, end);
+}
+
+[data-theme="night"] .robo-conduit {
+    background: #102156;
+    border-color: #2647AA;
+}
+
+.robo-conduit--tl { top: 24%; left: -18px; width: 16px; height: 8px; }
+.robo-conduit--tr { top: 24%; right: -18px; width: 16px; height: 8px; }
+.robo-conduit--bl { bottom: 24%; left: -18px; width: 16px; height: 8px; }
+.robo-conduit--br { bottom: 24%; right: -18px; width: 16px; height: 8px; }
+.robo-conduit--bottom { bottom: -18px; left: 50%; transform: translateX(-50%); width: 10px; height: 16px; }
+
+.missions-robo-hub[data-lock="tl"] .robo-conduit--tl,
+.missions-robo-hub[data-lock="tr"] .robo-conduit--tr,
+.missions-robo-hub[data-lock="bl"] .robo-conduit--bl,
+.missions-robo-hub[data-lock="br"] .robo-conduit--br,
+.missions-robo-hub[data-lock="bottom"] .robo-conduit--bottom {
+    background: var(--red);
+    box-shadow: 0 0 8px rgba(194, 65, 12, 0.7);
+}
+
+[data-theme="night"] .missions-robo-hub[data-lock="tl"] .robo-conduit--tl,
+[data-theme="night"] .missions-robo-hub[data-lock="tr"] .robo-conduit--tr,
+[data-theme="night"] .missions-robo-hub[data-lock="bl"] .robo-conduit--bl,
+[data-theme="night"] .missions-robo-hub[data-lock="br"] .robo-conduit--br,
+[data-theme="night"] .missions-robo-hub[data-lock="bottom"] .robo-conduit--bottom {
+    background: #36ADD9;
+    border-color: #d6f7ff;
+    box-shadow: 0 0 12px rgba(54, 173, 217, 0.85);
+}
+
+.missions-robo-readout {
+    padding: 10px 12px;
+    background: var(--paper-cream);
+    border: 2px solid var(--carbon);
+    font-family: var(--font-mono);
+    text-align: center;
+}
+
+[data-theme="night"] .missions-robo-readout {
+    background: #000102;
+    border-color: #2647AA;
+}
+
+.missions-robo-kicker {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red-dark);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+[data-theme="night"] .missions-robo-kicker {
+    color: #BB6C62;
+}
+
+.missions-robo-target {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+}
+
+[data-theme="night"] .missions-robo-target {
+    color: #d6f7ff;
+}
+
+.missions-robo-hub .tac-btn {
+    width: 100%;
+}
+
+/* Tablet compact banner orientation for Big Robo Hub (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .missions-robo-hub {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        align-items: center;
+        gap: 18px;
+    }
+    .missions-robo-head {
+        grid-column: 1 / -1;
+    }
+    .missions-robo-stage {
+        max-width: 180px;
+    }
+    .missions-robo-side {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* Desktop Radial Formation: Big Robo dead center, deployed projects arrayed around it */
+@media (min-width: 1024px) {
+    body:not(.recruiter-mode) .missions-grid--radial {
+        grid-template-columns: minmax(0, 1fr) minmax(232px, 276px) minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    body:not(.recruiter-mode) .missions-grid--radial .missions-robo-hub {
+        grid-column: 2;
+        grid-row: 1 / span var(--robo-span, 2);
+        align-self: start;
+        position: sticky;
+        top: 96px;
+    }
+
+    body:not(.recruiter-mode) .missions-grid--radial .robo-conduit {
+        display: block;
+    }
+
+    body:not(.recruiter-mode) .missions-grid--radial .mission-slot--tl {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    body:not(.recruiter-mode) .missions-grid--radial .mission-slot--tr {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    body:not(.recruiter-mode) .missions-grid--radial .mission-slot--bl {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    body:not(.recruiter-mode) .missions-grid--radial .mission-slot--br {
+        grid-column: 3;
+        grid-row: 2;
+    }
+
+    body:not(.recruiter-mode) .missions-grid--radial .mission-slot--bottom {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Recruiter Mode cleanly falls back to crisp 2-column project grid */
+body.recruiter-mode .missions-grid--radial {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+    body.recruiter-mode .missions-grid--radial {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .mission-card {
@@ -958,6 +1209,33 @@ body.recruiter-mode .crt-overlay {
 .mission-card:focus-within::after {
     opacity: 1;
     transform: translate(0, 0);
+}
+
+/* Active highlight when Furnaceheart flies over and scans a mission card */
+.mission-card.is-mech-visiting {
+    border-color: var(--red);
+    box-shadow: 0 0 20px rgba(194, 65, 12, 0.28), 6px 6px 0 var(--carbon);
+}
+
+[data-theme="night"] .mission-card.is-mech-visiting {
+    border-color: #36ADD9;
+    box-shadow: 0 0 24px rgba(54, 173, 217, 0.34), 6px 6px 0 #000102;
+}
+
+.mission-card.is-mech-visiting::before,
+.mission-card.is-mech-visiting::after {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+[data-theme="night"] .mission-card.is-mech-visiting::before {
+    border-top-color: #36ADD9;
+    border-left-color: #36ADD9;
+}
+
+[data-theme="night"] .mission-card.is-mech-visiting::after {
+    border-bottom-color: #36ADD9;
+    border-right-color: #36ADD9;
 }
 
 .mission-header {
@@ -1830,6 +2108,16 @@ body.recruiter-mode *::after {
 [data-theme="night"] .tac-btn--amber { background: #f5b82e; color: #121619; border-color: #090c0e; }
 [data-theme="night"] .tac-btn--steel { background: #262c28; color: #edf2f6; }
 [data-theme="night"] .tac-btn--steel:hover { color: #f5b82e; border-color: #f5b82e; }
+[data-theme="night"] .tac-btn--night-active {
+    background: #102156;
+    color: #7ce0ff;
+    border-color: #36ADD9;
+    box-shadow: 4px 4px 0 #000102;
+}
+[data-theme="night"] .tac-btn--night-active:hover {
+    color: #f5b82e;
+    border-color: #f5b82e;
+}
 
 [data-theme="night"] .hero-section {
     background:

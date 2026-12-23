@@ -27,11 +27,13 @@
 
     let sfxMuted = true; // OFF by default for accessibility
     let gridEnabled = !prefersReducedMotion;
-    let nightMode = false; // Default ALWAYS light theme (never auto-switch on OS preference)
+    let nightMode = true; // NIGHT OPS is the default main theme (users can toggle to Daylight Blueprint)
     try {
-        nightMode = window.localStorage.getItem(THEME_STORAGE_KEY) === 'night';
+        const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === 'day') nightMode = false;
+        else if (savedTheme === 'night') nightMode = true;
     } catch (_) {
-        nightMode = false;
+        nightMode = true;
     }
     let streetTilesImg = null;
     let recruiterMode = shouldDefaultToRecruiterView({
@@ -43,6 +45,82 @@
     const onViewModeChange = (fn) => viewModeListeners.push(fn);
     const themeListeners = [];
     const onThemeChange = (fn) => themeListeners.push(fn);
+
+    /* -----------------------------------------------------------------------
+       0. SHARED 8-DIRECTION FURNACEHEART SPRITE BANK & FLIGHT STATE
+       Credit: Elie Automata (Furnaceheart Heavy Industrial Battle Mech)
+       ----------------------------------------------------------------------- */
+    const MECH_FRAME_W = 148;
+    const MECH_FRAME_H = 172;
+    const MECH_SHEETS = {
+        'idle-s':  { src: './assets/mech/furnaceheart-idle-s.webp',  frames: 16, fps: 10, img: null, ready: false },
+        'idle-sw': { src: './assets/mech/furnaceheart-idle-sw.webp', frames: 16, fps: 10, img: null, ready: false },
+        'idle-se': { src: './assets/mech/furnaceheart-idle-se.webp', frames: 16, fps: 10, img: null, ready: false },
+        'idle-e':  { src: './assets/mech/furnaceheart-idle-e.webp',  frames: 16, fps: 10, img: null, ready: false },
+        'idle-w':  { src: './assets/mech/furnaceheart-idle-w.webp',  frames: 17, fps: 10, img: null, ready: false },
+        'idle-n':  { src: './assets/mech/furnaceheart-idle-n.webp',  frames: 16, fps: 10, img: null, ready: false },
+        'idle-ne': { src: './assets/mech/furnaceheart-idle-ne.webp', frames: 16, fps: 10, img: null, ready: false },
+        'idle-nw': { src: './assets/mech/furnaceheart-idle-nw.webp', frames: 16, fps: 10, img: null, ready: false },
+        'walk-s':  { src: './assets/mech/furnaceheart-walk-s.webp',  frames: 13, fps: 12, img: null, ready: false },
+        'walk-sw': { src: './assets/mech/furnaceheart-walk-sw.webp', frames: 13, fps: 12, img: null, ready: false },
+        'walk-se': { src: './assets/mech/furnaceheart-walk-se.webp', frames: 14, fps: 12, img: null, ready: false },
+        'walk-e':  { src: './assets/mech/furnaceheart-walk-e.webp',  frames: 14, fps: 12, img: null, ready: false },
+        'walk-w':  { src: './assets/mech/furnaceheart-walk-w.webp',  frames: 9,  fps: 11, img: null, ready: false },
+        'walk-n':  { src: './assets/mech/furnaceheart-walk-n.webp',  frames: 14, fps: 12, img: null, ready: false },
+        'walk-ne': { src: './assets/mech/furnaceheart-walk-ne.webp', frames: 11, fps: 12, img: null, ready: false },
+        'walk-nw': { src: './assets/mech/furnaceheart-walk-nw.webp', frames: 14, fps: 12, img: null, ready: false }
+    };
+
+    const mechSheetCallbacks = [];
+    function loadMechSheet(key) {
+        const entry = MECH_SHEETS[key];
+        if (!entry || entry.img) return entry;
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+            entry.ready = true;
+            mechSheetCallbacks.forEach((fn) => fn(key, entry));
+        };
+        img.src = entry.src;
+        entry.img = img;
+        return entry;
+    }
+
+    function getReadyMechSheet(desiredKey, fallbackKey = 'idle-s') {
+        const a = loadMechSheet(desiredKey);
+        if (a && a.ready && a.img) return a;
+        const b = loadMechSheet(fallbackKey);
+        if (b && b.ready && b.img) return b;
+        const c = loadMechSheet('idle-sw');
+        if (c && c.ready && c.img) return c;
+        return null;
+    }
+
+    function preloadAllMechDirections() {
+        Object.keys(MECH_SHEETS).forEach(loadMechSheet);
+    }
+
+    // Shared singleton state coordinating Hero Bay, Middle Mission Bay & Flying Overlay
+    const mechFlightState = {
+        location: prefersReducedMotion ? 'hero' : 'hero', // 'hero' | 'flying' | 'missions-hub'
+        isTouring: false,
+        scanningCode: '',
+        scanningTitle: '',
+        listeners: []
+    };
+
+    function notifyMechFlightChange() {
+        mechFlightState.listeners.forEach((fn) => fn(mechFlightState));
+    }
+
+    let flightControls = {
+        startFullTour: () => {},
+        stopAndDock: () => {},
+        flyToCard: () => {},
+        returnToHub: () => {},
+        flyDownFromHero: () => {},
+        onFilterChanged: () => {}
+    };
 
     function ensureNightAssetsLoaded() {
         if (!nightMode || !NightOps || !NightOps.ASSET_LICENSE_CONFIRMED) return;
@@ -360,20 +438,9 @@
         syncCanvasScale();
         window.addEventListener('resize', syncCanvasScale, { passive: true });
 
-        const FRAME_W = 148;
-        const FRAME_H = 172;
-        const SHEETS = {
-            'idle-sw': { src: './assets/mech/furnaceheart-idle-sw.webp', frames: 16, fps: 10, img: null, ready: false, lazy: false },
-            'idle-s':  { src: './assets/mech/furnaceheart-idle-s.webp',  frames: 16, fps: 10, img: null, ready: false, lazy: false },
-            'idle-se': { src: './assets/mech/furnaceheart-idle-se.webp', frames: 16, fps: 10, img: null, ready: false, lazy: false },
-            'walk-sw': { src: './assets/mech/furnaceheart-walk-sw.webp', frames: 13, fps: 12, img: null, ready: false, lazy: false },
-            'walk-s':  { src: './assets/mech/furnaceheart-walk-s.webp',  frames: 13, fps: 12, img: null, ready: false, lazy: false },
-            'walk-se': { src: './assets/mech/furnaceheart-walk-se.webp', frames: 14, fps: 12, img: null, ready: false, lazy: false },
-            'idle-e':  { src: './assets/mech/furnaceheart-idle-e.webp',  frames: 16, fps: 10, img: null, ready: false, lazy: true },
-            'idle-w':  { src: './assets/mech/furnaceheart-idle-w.webp',  frames: 17, fps: 10, img: null, ready: false, lazy: true },
-            'walk-e':  { src: './assets/mech/furnaceheart-walk-e.webp',  frames: 14, fps: 12, img: null, ready: false, lazy: true },
-            'walk-w':  { src: './assets/mech/furnaceheart-walk-w.webp',  frames: 9,  fps: 11, img: null, ready: false, lazy: true }
-        };
+        const FRAME_W = MECH_FRAME_W;
+        const FRAME_H = MECH_FRAME_H;
+        const SHEETS = MECH_SHEETS;
 
         let facing = 'sw';
         let streetFacing = 'e';
@@ -399,27 +466,18 @@
             phase: (i * 0.17) % 1
         }));
 
-        function loadSheet(entry) {
-            if (entry.img) return;
-            const img = new Image();
-            img.decoding = 'async';
-            img.onload = () => {
-                entry.ready = true;
-                if (loopRef && (prefersReducedMotion || recruiterMode)) loopRef.renderOnce();
-            };
-            img.src = entry.src;
-            entry.img = img;
-        }
-
-        Object.values(SHEETS).forEach((entry) => {
-            if (!entry.lazy || nightMode) loadSheet(entry);
+        ['idle-s', 'idle-sw', 'idle-se', 'idle-e', 'idle-w', 'walk-s', 'walk-sw', 'walk-se', 'walk-e', 'walk-w'].forEach(loadMechSheet);
+        mechSheetCallbacks.push(() => {
+            if (loopRef && (prefersReducedMotion || recruiterMode)) loopRef.renderOnce();
         });
 
         window.addEventListener('orientationchange', syncCanvasScale, { passive: true });
         onThemeChange((isNight) => {
-            if (isNight) {
-                Object.values(SHEETS).forEach(loadSheet);
-            }
+            if (isNight) preloadAllMechDirections();
+            syncModeLabel();
+            if (loopRef && prefersReducedMotion && !recruiterMode) loopRef.renderOnce();
+        });
+        mechFlightState.listeners.push(() => {
             syncModeLabel();
             if (loopRef && prefersReducedMotion && !recruiterMode) loopRef.renderOnce();
         });
@@ -459,6 +517,13 @@
         const modeLabel = document.getElementById('mech-mode-label');
         const marchBtn = document.getElementById('barge-march-btn');
         function syncModeLabel() {
+            if (!prefersReducedMotion && mechFlightState.location !== 'hero') {
+                if (modeLabel) {
+                    modeLabel.textContent = mechFlightState.location === 'flying' ? 'AIRBORNE // MISSIONS' : 'DEPLOYED // BAY 02';
+                    modeLabel.style.color = nightMode ? '#7ce0ff' : '#c2410c';
+                }
+                return;
+            }
             if (nightMode) {
                 const walking = ctaHover || marchLocked || Math.abs(streetVel) > 6 || platform.steerDir !== 0 || (drag.active && drag.moved);
                 if (modeLabel) {
@@ -812,20 +877,30 @@
                 const dx = Math.round((W - FRAME_W) / 2 + 28);
                 const dy = 52;
                 const footY = dy + 166;
-                // Wet asphalt shadow under boots
-                px(dx + 32, footY - 3, 84, 8, 'rgba(8, 10, 26, 0.56)');
-                px(dx + 40, footY - 5, 68, 12, 'rgba(8, 10, 26, 0.34)');
+                const mechInHeroBay = prefersReducedMotion || mechFlightState.location === 'hero';
+                if (mechInHeroBay) {
+                    // Wet asphalt shadow under boots
+                    px(dx + 32, footY - 3, 84, 8, 'rgba(8, 10, 26, 0.56)');
+                    px(dx + 40, footY - 5, 68, 12, 'rgba(8, 10, 26, 0.34)');
 
-                const desiredKey = `${walking ? 'walk' : 'idle'}-${streetFacing}`;
-                const fallbackKey = `${walking ? 'walk' : 'idle'}-${streetFacing === 'w' ? 'sw' : 'se'}`;
-                const sheet = (SHEETS[desiredKey] && SHEETS[desiredKey].ready)
-                    ? SHEETS[desiredKey]
-                    : ((SHEETS[fallbackKey] && SHEETS[fallbackKey].ready) ? SHEETS[fallbackKey] : SHEETS['idle-sw']);
-                if (sheet && sheet.ready && sheet.img) {
-                    const frameIdx = prefersReducedMotion
-                        ? 0
-                        : Math.floor(animTime * sheet.fps) % sheet.frames;
-                    ctx.drawImage(sheet.img, frameIdx * FRAME_W, 0, FRAME_W, FRAME_H, dx, dy, FRAME_W, FRAME_H);
+                    const desiredKey = `${walking ? 'walk' : 'idle'}-${streetFacing}`;
+                    const fallbackKey = `${walking ? 'walk' : 'idle'}-${streetFacing === 'w' ? 'sw' : 'se'}`;
+                    const sheet = getReadyMechSheet(desiredKey, fallbackKey);
+                    if (sheet) {
+                        const frameIdx = prefersReducedMotion
+                            ? 0
+                            : Math.floor(animTime * sheet.fps) % sheet.frames;
+                        ctx.drawImage(sheet.img, frameIdx * FRAME_W, 0, FRAME_W, FRAME_H, dx, dy, FRAME_W, FRAME_H);
+                    }
+                } else {
+                    // Glowing cyan holographic launch pad ring while Furnaceheart is airborne/in Missions
+                    const pulse = Math.floor(sceneTime * 4) % 2 === 0;
+                    px(dx + 34, footY - 4, 80, 6, pulse ? 'rgba(54, 173, 217, 0.42)' : 'rgba(38, 71, 170, 0.32)');
+                    px(dx + 46, footY - 2, 56, 2, '#7ce0ff');
+                    for (let ly = footY - 64; ly < footY - 4; ly += 8) {
+                        px(dx + 52, ly, 2, 4, 'rgba(54, 173, 217, 0.25)');
+                        px(dx + 94, ly, 2, 4, 'rgba(54, 173, 217, 0.25)');
+                    }
                 }
                 return;
             }
@@ -954,21 +1029,26 @@
             const dx = bx + Math.floor((BARGE_W - FRAME_W) / 2);
             const dy = by - 157;
             const footY = dy + 166;
-            const shadowW = marching && beaconOn ? 78 : 84;
-            px(dx + Math.floor((FRAME_W - shadowW) / 2), footY - 2, shadowW, 6, 'rgba(20, 24, 28, 0.46)');
-            px(dx + Math.floor((FRAME_W - shadowW + 16) / 2), footY - 4, shadowW - 16, 10, 'rgba(20, 24, 28, 0.3)');
+            const mechInHeroBay = prefersReducedMotion || mechFlightState.location === 'hero';
+            if (mechInHeroBay) {
+                const shadowW = marching && beaconOn ? 78 : 84;
+                px(dx + Math.floor((FRAME_W - shadowW) / 2), footY - 2, shadowW, 6, 'rgba(20, 24, 28, 0.46)');
+                px(dx + Math.floor((FRAME_W - shadowW + 16) / 2), footY - 4, shadowW - 16, 10, 'rgba(20, 24, 28, 0.3)');
 
-            const key = `${marching ? 'walk' : 'idle'}-${facing}`;
-            const sheet = (SHEETS[key] && SHEETS[key].ready) ? SHEETS[key] : SHEETS['idle-sw'];
-            if (sheet && sheet.ready && sheet.img) {
-                const frameIdx = prefersReducedMotion
-                    ? 0
-                    : Math.floor(animTime * sheet.fps) % sheet.frames;
-                ctx.drawImage(
-                    sheet.img,
-                    frameIdx * FRAME_W, 0, FRAME_W, FRAME_H,
-                    dx, dy, FRAME_W, FRAME_H
-                );
+                const key = `${marching ? 'walk' : 'idle'}-${facing}`;
+                const sheet = getReadyMechSheet(key, 'idle-sw');
+                if (sheet) {
+                    const frameIdx = prefersReducedMotion
+                        ? 0
+                        : Math.floor(animTime * sheet.fps) % sheet.frames;
+                    ctx.drawImage(
+                        sheet.img,
+                        frameIdx * FRAME_W, 0, FRAME_W, FRAME_H,
+                        dx, dy, FRAME_W, FRAME_H
+                    );
+                }
+            } else {
+                px(dx + 38, footY - 3, 72, 4, beaconOn ? 'rgba(229, 168, 35, 0.65)' : 'rgba(194, 65, 12, 0.45)');
             }
 
             if (!prefersReducedMotion) {
@@ -985,6 +1065,7 @@
             }
         });
 
+        syncModeLabel();
         if (prefersReducedMotion || recruiterMode) loopRef.renderOnce();
         else loopRef.start();
     }
@@ -1431,12 +1512,68 @@
             </div>`;
     }
 
+    let setMissionRoboTarget = () => {};
+
     function syncMissionGridSpan() {
+        const grid = document.getElementById('missions-grid');
         const cards = Array.from(document.querySelectorAll('#missions-grid .mission-card'));
         const visible = cards.filter((c) => c.style.display !== 'none');
-        cards.forEach((c) => c.classList.remove('mission-card--full'));
-        if (visible.length > 0 && visible.length % 2 === 1) {
-            visible[visible.length - 1].classList.add('mission-card--full');
+        const slotClasses = [
+            'mission-card--full',
+            'mission-slot--tl',
+            'mission-slot--tr',
+            'mission-slot--bl',
+            'mission-slot--br',
+            'mission-slot--bottom'
+        ];
+        cards.forEach((c) => {
+            c.classList.remove(...slotClasses);
+            c.removeAttribute('data-robo-slot');
+        });
+
+        const count = visible.length;
+        const roboSpan = count >= 4 ? 2 : 1;
+        if (grid) grid.style.setProperty('--robo-span', String(roboSpan));
+
+        if (count === 1) {
+            visible[0].classList.add('mission-slot--tl');
+            visible[0].setAttribute('data-robo-slot', 'tl');
+        } else if (count === 2) {
+            visible[0].classList.add('mission-slot--tl');
+            visible[0].setAttribute('data-robo-slot', 'tl');
+            visible[1].classList.add('mission-slot--tr');
+            visible[1].setAttribute('data-robo-slot', 'tr');
+        } else if (count === 3) {
+            visible[0].classList.add('mission-slot--tl');
+            visible[0].setAttribute('data-robo-slot', 'tl');
+            visible[1].classList.add('mission-slot--tr');
+            visible[1].setAttribute('data-robo-slot', 'tr');
+            visible[2].classList.add('mission-slot--bottom', 'mission-card--full');
+            visible[2].setAttribute('data-robo-slot', 'bottom');
+        } else if (count >= 4) {
+            const four = ['tl', 'tr', 'bl', 'br'];
+            four.forEach((slot, i) => {
+                visible[i].classList.add(`mission-slot--${slot}`);
+                visible[i].setAttribute('data-robo-slot', slot);
+            });
+            for (let i = 4; i < count; i++) {
+                visible[i].classList.add('mission-slot--bottom', 'mission-card--full');
+                visible[i].setAttribute('data-robo-slot', 'bottom');
+            }
+        }
+
+        // Toggle lower conduit visibility & active count cleanly when filtered
+        const hub = document.getElementById('missions-robo-hub');
+        if (hub) {
+            hub.querySelectorAll('.robo-conduit--bl, .robo-conduit--br').forEach((el) => {
+                el.style.visibility = count >= 4 ? '' : 'hidden';
+            });
+            const bot = hub.querySelector('.robo-conduit--bottom');
+            if (bot) bot.style.visibility = (count === 3 || count >= 5) ? '' : 'hidden';
+            if (hub.getAttribute('data-lock') === 'idle') {
+                const kickerEl = document.getElementById('missions-robo-kicker');
+                if (kickerEl) kickerEl.textContent = `DEPLOYED ARRAY // ${count} UNIT${count === 1 ? '' : 'S'}`;
+            }
         }
     }
 
@@ -1445,7 +1582,38 @@
         if (!grid) return;
         const projects = getVisibleProjects();
 
-        grid.innerHTML = projects.map((p, idx) => {
+        const roboHubMarkup = `
+            <aside id="missions-robo-hub" class="missions-robo-hub interactive-only" data-lock="idle" aria-label="Central command mech bay surrounded by deployed projects">
+                <span class="robo-conduit robo-conduit--tl" aria-hidden="true"></span>
+                <span class="robo-conduit robo-conduit--tr" aria-hidden="true"></span>
+                <span class="robo-conduit robo-conduit--bl" aria-hidden="true"></span>
+                <span class="robo-conduit robo-conduit--br" aria-hidden="true"></span>
+                <span class="robo-conduit robo-conduit--bottom" aria-hidden="true"></span>
+
+                <div class="missions-robo-head">
+                    <span style="white-space:nowrap;">FURNACEHEART</span>
+                    <span id="missions-robo-badge" class="status-pill status-pill--live">ONLINE</span>
+                </div>
+
+                <div id="missions-robo-stage" class="missions-robo-stage" role="button" tabindex="0"
+                    aria-label="Launch Furnaceheart aerial tour across all deployed missions">
+                    <canvas id="missions-robo-canvas" width="180" height="240" aria-hidden="true"></canvas>
+                </div>
+
+                <div class="missions-robo-side">
+                    <div class="missions-robo-readout" aria-live="polite">
+                        <span id="missions-robo-kicker" class="missions-robo-kicker">DEPLOYED ARRAY // ${projects.length} UNITS</span>
+                        <span id="missions-robo-target" class="missions-robo-target">Hover any mission card to fly Furnaceheart there</span>
+                    </div>
+
+                    <button id="missions-robo-pulse-btn" type="button" class="tac-btn tac-btn--cobalt tac-btn--sm">
+                        FLY TO EVERY MISSION
+                    </button>
+                </div>
+            </aside>
+        `;
+
+        const cardsMarkup = projects.map((p, idx) => {
             const live = resolveLiveUrl(p);
             const thumb = p.previewImage
                 ? `<div class="mission-thumb"><img src="${p.previewImage}" width="800" height="450" alt="${p.previewAlt}" loading="lazy" decoding="async" /></div>`
@@ -1483,7 +1651,7 @@
                 : '';
 
             return `
-                <article class="mission-card" data-category="${p.category}" data-project-slug="${p.slug}">
+                <article class="mission-card" data-category="${p.category}" data-project-slug="${p.slug}" data-op-code="OP-0${idx + 1}" data-project-title="${p.title}">
                     <div>
                         <div class="mission-header">
                             <span class="mission-codename">OP-0${idx + 1} // ${p.categoryLabel.toUpperCase()}</span>
@@ -1513,10 +1681,888 @@
             `;
         }).join('');
 
+        grid.innerHTML = roboHubMarkup + cardsMarkup;
+
         syncMissionGridSpan();
+
+        // Hover / focus target-lock links between surrounding project cards and Furnaceheart
+        grid.querySelectorAll('.mission-card').forEach((card) => {
+            const lockOn = () => {
+                setMissionRoboTarget({
+                    slot: card.getAttribute('data-robo-slot') || 'idle',
+                    code: card.getAttribute('data-op-code') || '',
+                    title: card.getAttribute('data-project-title') || ''
+                });
+                if (!prefersReducedMotion && !recruiterMode) {
+                    flightControls.flyToCard(card);
+                }
+            };
+            const release = () => {
+                setMissionRoboTarget({ slot: 'idle', code: '', title: '' });
+                if (!prefersReducedMotion && !recruiterMode && !mechFlightState.isTouring) {
+                    flightControls.returnToHub();
+                }
+            };
+            card.addEventListener('mouseenter', lockOn);
+            card.addEventListener('mouseleave', release);
+            card.addEventListener('focusin', lockOn);
+            card.addEventListener('focusout', (e) => {
+                if (!card.contains(e.relatedTarget)) release();
+            });
+        });
 
         const countEl = document.getElementById('hud-mission-count');
         if (countEl) countEl.textContent = String(projects.length);
+    }
+
+    /* -----------------------------------------------------------------------
+       6B. REAL 8-DIRECTION FURNACEHEART IN CENTER OF 02 // MISSION LOGS
+       ----------------------------------------------------------------------- */
+    function initMissionRoboCanvas() {
+        const hub = document.getElementById('missions-robo-hub');
+        const canvas = document.getElementById('missions-robo-canvas');
+        const stage = document.getElementById('missions-robo-stage');
+        const pulseBtn = document.getElementById('missions-robo-pulse-btn');
+        const kickerEl = document.getElementById('missions-robo-kicker');
+        const targetEl = document.getElementById('missions-robo-target');
+        const badgeEl = document.getElementById('missions-robo-badge');
+        if (!hub || !canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const W = 180;
+        const H = 240;
+        const totalProjects = getVisibleProjects().length;
+
+        let animTime = 0;
+        let activeLock = { slot: 'idle', code: '', title: '' };
+        let loop = null;
+
+        // Preload Furnaceheart directional sheets for center bay & flight
+        preloadAllMechDirections();
+        mechSheetCallbacks.push(() => {
+            if (loop && (prefersReducedMotion || recruiterMode)) loop.renderOnce();
+        });
+
+        function px(x, y, w, h, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(Math.floor(x), Math.floor(y), Math.ceil(w), Math.ceil(h));
+        }
+
+        function drawPixelEllipse(cx, cy, rx, ry, color, checker) {
+            const icx = Math.round(cx);
+            const icy = Math.round(cy);
+            const irx = Math.max(1, Math.floor(rx));
+            const iry = Math.max(1, Math.floor(ry));
+            ctx.fillStyle = color;
+            for (let dy = -iry; dy <= iry; dy++) {
+                const ny = dy / (iry + 0.35);
+                const span = Math.floor(irx * Math.sqrt(Math.max(0, 1 - ny * ny)));
+                if (!checker) {
+                    ctx.fillRect(icx - span, icy + dy, span * 2 + 1, 1);
+                } else {
+                    for (let dx = -span; dx <= span; dx++) {
+                        if (((icx + dx + icy + dy) & 1) === 0) ctx.fillRect(icx + dx, icy + dy, 1, 1);
+                    }
+                }
+            }
+        }
+
+        function drawPixelLine(x0, y0, x1, y1, color, stepMod) {
+            let ix0 = Math.round(x0), iy0 = Math.round(y0);
+            const ix1 = Math.round(x1), iy1 = Math.round(y1);
+            const dx = Math.abs(ix1 - ix0), dy = Math.abs(iy1 - iy0);
+            const sx = ix0 < ix1 ? 1 : -1, sy = iy0 < iy1 ? 1 : -1;
+            let err = dx - dy, step = 0;
+            ctx.fillStyle = color;
+            while (true) {
+                if (!stepMod || (step % stepMod) === 0) ctx.fillRect(ix0, iy0, 1, 1);
+                if (ix0 === ix1 && iy0 === iy1) break;
+                const e2 = err * 2;
+                if (e2 > -dy) { err -= dy; ix0 += sx; }
+                if (e2 < dx)  { err += dx; iy0 += sy; }
+                step++;
+            }
+        }
+
+        function syncBayReadout() {
+            const visibleNow = Array.from(document.querySelectorAll('#missions-grid .mission-card'))
+                .filter((c) => c.style.display !== 'none').length || totalProjects;
+
+            if (pulseBtn) {
+                pulseBtn.textContent = mechFlightState.isTouring ? 'STOP & DOCK IN BAY' : 'FLY TO EVERY MISSION';
+            }
+
+            if (mechFlightState.location === 'flying' && mechFlightState.scanningCode) {
+                if (kickerEl) kickerEl.textContent = `SCANNING // ${mechFlightState.scanningCode}`;
+                if (targetEl) targetEl.textContent = mechFlightState.scanningTitle || 'Airborne inspection active';
+                if (badgeEl) badgeEl.textContent = 'AIRBORNE';
+                return;
+            }
+            if (mechFlightState.location === 'flying') {
+                if (kickerEl) kickerEl.textContent = 'FURNACEHEART // AIRBORNE';
+                if (targetEl) targetEl.textContent = 'In transit between deployed missions...';
+                if (badgeEl) badgeEl.textContent = 'AIRBORNE';
+                return;
+            }
+            if (activeLock.slot !== 'idle') {
+                if (kickerEl) kickerEl.textContent = `LOCKED // ${activeLock.code}`;
+                if (targetEl) targetEl.textContent = activeLock.title;
+                if (badgeEl) badgeEl.textContent = 'LOCKED';
+                return;
+            }
+            if (kickerEl) kickerEl.textContent = `DEPLOYED ARRAY // ${visibleNow} UNIT${visibleNow === 1 ? '' : 'S'}`;
+            if (targetEl) targetEl.textContent = 'Hover any mission card to fly Furnaceheart there';
+            if (badgeEl) badgeEl.textContent = mechFlightState.location === 'missions-hub' ? 'DOCKED' : 'ONLINE';
+        }
+
+        function render() {
+            const pal = nightMode
+                ? {
+                    bg: '#000102',
+                    bayGrid: 'rgba(38, 71, 170, 0.24)',
+                    gantry: '#0b173a',
+                    gantryHi: '#172d6e',
+                    padRim: '#36ADD9',
+                    padFill: '#071029',
+                    accent: '#BB6C62',
+                    hot: '#d6f7ff',
+                    scan: 'rgba(54, 173, 217, 0.14)',
+                    beam: 'rgba(124, 224, 255, 0.72)'
+                }
+                : {
+                    bg: '#161c22',
+                    bayGrid: 'rgba(106, 136, 153, 0.22)',
+                    gantry: '#232c34',
+                    gantryHi: '#374552',
+                    padRim: '#e5a823',
+                    padFill: '#1c2329',
+                    accent: '#c2410c',
+                    hot: '#fef9c3',
+                    scan: 'rgba(229, 168, 35, 0.12)',
+                    beam: 'rgba(229, 168, 35, 0.74)'
+                };
+
+            ctx.imageSmoothingEnabled = false;
+            px(0, 0, W, H, pal.bg);
+
+            // Subtle isometric hangar blueprint grid
+            for (let y = 16; y < H; y += 16) px(0, y, W, 1, pal.bayGrid);
+            for (let x = 18; x < W; x += 18) px(x, 0, 1, H, pal.bayGrid);
+
+            // Flanking vertical mech-bay gantry pillars & warning beacons
+            const f12 = Math.floor(animTime * 12);
+            px(6, 0, 12, H, pal.gantry);
+            px(16, 0, 2, H, pal.gantryHi);
+            px(W - 18, 0, 12, H, pal.gantry);
+            px(W - 18, 0, 2, H, pal.gantryHi);
+            for (let gy = 22; gy < 200; gy += 36) {
+                const blink = ((Math.floor(f12 / 6) + Math.floor(gy / 36)) % 4) === 0;
+                px(9, gy, 4, 2, blink ? pal.accent : pal.gantryHi);
+                px(W - 13, gy, 4, 2, blink ? pal.padRim : pal.gantryHi);
+            }
+
+            // Glowing octagonal deployment pedestal platform
+            drawPixelEllipse(90, 206, 66, 17, pal.padRim, true);
+            drawPixelEllipse(90, 206, 60, 14, pal.padFill, false);
+            drawPixelEllipse(90, 206, 46, 10, pal.padRim, true);
+
+            // Dotted cyan target-lock sightline pointing toward the active surrounding project
+            const isLocked = activeLock.slot !== 'idle';
+            if (isLocked) {
+                const targetCoords = {
+                    tl: [6, 36],
+                    tr: [W - 6, 36],
+                    bl: [6, 178],
+                    br: [W - 6, 178],
+                    bottom: [90, H - 6]
+                }[activeLock.slot];
+                if (targetCoords) {
+                    drawPixelLine(90, 110, targetCoords[0], targetCoords[1], pal.beam, 3);
+                    px(targetCoords[0] - 3, targetCoords[1] - 3, 6, 6, pal.padRim);
+                    px(targetCoords[0] - 1, targetCoords[1] - 1, 2, 2, pal.hot);
+                }
+            }
+
+            // Determine whether Furnaceheart is currently standing inside this center bay
+            const isDockedHere = prefersReducedMotion || mechFlightState.location === 'missions-hub';
+            const isAirborne = !prefersReducedMotion && mechFlightState.location === 'flying';
+
+            if (isDockedHere) {
+                // Ground shadow on octagonal pad
+                drawPixelEllipse(90, 208, 42, 8, 'rgba(0, 1, 2, 0.78)', false);
+
+                // Pick exact 8-direction Furnaceheart sprite facing any locked surrounding project
+                const slotToDir = {
+                    tl: 'nw',
+                    tr: 'ne',
+                    bl: 'sw',
+                    br: 'se',
+                    bottom: 's',
+                    idle: 's'
+                };
+                const dir = slotToDir[activeLock.slot] || 's';
+                const animPrefix = isLocked ? 'walk' : 'idle';
+                const sheet = getReadyMechSheet(`${animPrefix}-${dir}`, 'idle-s');
+                if (sheet) {
+                    const frameIdx = prefersReducedMotion
+                        ? 0
+                        : Math.floor(animTime * sheet.fps) % sheet.frames;
+                    // Draw full 148x172 Furnaceheart dead-center on the glowing octagonal pad
+                    ctx.drawImage(
+                        sheet.img,
+                        frameIdx * MECH_FRAME_W, 0, MECH_FRAME_W, MECH_FRAME_H,
+                        16, 34, MECH_FRAME_W, MECH_FRAME_H
+                    );
+                }
+
+                // Subtle rising molten ember sparks from Furnaceheart's furnace vents
+                if (!prefersReducedMotion) {
+                    for (let i = 0; i < 5; i++) {
+                        const p = ((animTime * 0.48) + i * 0.2) % 1;
+                        const sx = Math.round(90 + Math.sin((p * 2 + i * 1.1) * Math.PI * 2) * 18);
+                        const sy = Math.round(114 - p * 62);
+                        px(sx, sy, 2, 2, p < 0.35 ? pal.hot : (p < 0.7 ? pal.accent : pal.padRim));
+                    }
+                }
+            } else {
+                // Holographic pad beacon + vertical launch columns while Furnaceheart is flying or up in Hero
+                const pulseH = isAirborne ? 130 : 88;
+                for (let y = 200 - pulseH; y < 200; y += 6) {
+                    const alpha = isAirborne ? 0.30 : 0.16;
+                    px(58, y, 2, 3, nightMode ? `rgba(54, 173, 217, ${alpha})` : `rgba(229, 168, 35, ${alpha})`);
+                    px(120, y, 2, 3, nightMode ? `rgba(54, 173, 217, ${alpha})` : `rgba(229, 168, 35, ${alpha})`);
+                }
+                // Faint holographic standby projection of Furnaceheart awaiting landing
+                const holoSheet = getReadyMechSheet('idle-s', 'idle-sw');
+                if (holoSheet) {
+                    ctx.save();
+                    ctx.globalAlpha = isAirborne ? 0.20 : 0.34;
+                    ctx.drawImage(
+                        holoSheet.img,
+                        0, 0, MECH_FRAME_W, MECH_FRAME_H,
+                        16, 34, MECH_FRAME_W, MECH_FRAME_H
+                    );
+                    ctx.restore();
+                }
+                // Animated expanding holographic pad ping ring
+                if (!prefersReducedMotion) {
+                    const ringP = (animTime * 0.9) % 1;
+                    const rr = Math.floor(16 + ringP * 44);
+                    drawPixelEllipse(90, 206, rr, Math.max(4, Math.floor(rr * 0.26)), pal.hot, true);
+                }
+            }
+
+            // Crisp horizontal holographic scanner bar sweeping the bay
+            if (!prefersReducedMotion) {
+                const scanY = Math.floor(((animTime * 0.14) % 1) * H);
+                px(0, scanY, W, 6, pal.scan);
+                px(0, scanY + 5, W, 1, pal.beam);
+            }
+        }
+
+        setMissionRoboTarget = (info) => {
+            activeLock = info || { slot: 'idle', code: '', title: '' };
+            hub.setAttribute('data-lock', activeLock.slot);
+            syncBayReadout();
+            if (prefersReducedMotion) render();
+        };
+
+        const toggleFlightTour = () => {
+            if (prefersReducedMotion || recruiterMode) {
+                showToast('ENABLE INTERACTIVE MODE TO LAUNCH FLIGHT TOUR');
+                return;
+            }
+            if (mechFlightState.isTouring) {
+                flightControls.stopAndDock();
+            } else {
+                flightControls.startFullTour();
+            }
+        };
+
+        if (pulseBtn) pulseBtn.addEventListener('click', toggleFlightTour);
+        if (stage) {
+            stage.addEventListener('click', toggleFlightTour);
+            stage.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleFlightTour();
+                }
+            });
+        }
+
+        loop = createVisibilityLoop(hub, (dt) => {
+            if (!prefersReducedMotion) animTime += dt;
+            render();
+        });
+
+        onThemeChange(() => {
+            if (!recruiterMode) loop.renderOnce();
+        });
+        mechFlightState.listeners.push(() => {
+            syncBayReadout();
+            if (!recruiterMode) loop.renderOnce();
+        });
+
+        syncBayReadout();
+        if (prefersReducedMotion || recruiterMode) loop.renderOnce();
+        else loop.start();
+    }
+
+    /* -----------------------------------------------------------------------
+       6C. FLYING MAIN FURNACEHEART MECH — FLIES IN FRONT OF PORTFOLIO TO EVERY MISSION
+       ----------------------------------------------------------------------- */
+    function initFlyingMechMissionTour() {
+        const canvas = document.getElementById('flying-mech-canvas');
+        const missionsSec = document.getElementById('missions');
+        const heroSec = document.getElementById('briefing');
+        if (!canvas || !missionsSec || !heroSec) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let vw = window.innerWidth;
+        let vh = window.innerHeight;
+        function resize() {
+            const dpr = Math.max(1, Math.min(2, Math.round(window.devicePixelRatio || 1)));
+            vw = window.innerWidth;
+            vh = window.innerHeight;
+            canvas.width = Math.ceil(vw * dpr);
+            canvas.height = Math.ceil(vh * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.imageSmoothingEnabled = false;
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        window.addEventListener('orientationchange', resize, { passive: true });
+
+        // Flight physics & mission queue state
+        let rafId = null;
+        let lastTs = performance.now();
+        let flightTime = 0;
+        let x = vw * 0.65;
+        let y = 260;
+        let vx = 0;
+        let vy = 0;
+        let facing = 's';
+        let activeGoal = null; // { kind: 'card' | 'hub' | 'hero', cardEl?, dwell?, elapsedDwell?, autoScroll? }
+        let queue = [];
+        let hoverCard = null;
+        let userInterruptedScroll = false;
+        let hasDeployedToMissions = false;
+        const visitedSlugs = new Set();
+        const particles = [];
+
+        function getVisibleMissionCards() {
+            return Array.from(document.querySelectorAll('#missions-grid .mission-card'))
+                .filter((c) => c.style.display !== 'none');
+        }
+
+        function getHeroAnchor() {
+            const el = document.getElementById('mech-canvas');
+            if (!el) return { x: vw * 0.7, y: 240 };
+            const r = el.getBoundingClientRect();
+            return { x: r.left + r.width * 0.56, y: r.top + r.height * 0.54 };
+        }
+
+        function getHubAnchor() {
+            const el = document.getElementById('missions-robo-stage') || document.getElementById('missions-robo-hub');
+            if (!el) return { x: vw * 0.5, y: vh * 0.45 };
+            const r = el.getBoundingClientRect();
+            return {
+                x: Math.max(60, Math.min(vw - 60, r.left + r.width * 0.5)),
+                y: Math.max(90, Math.min(vh - 70, r.top + r.height * 0.54))
+            };
+        }
+
+        function getCardPerch(cardEl) {
+            const r = cardEl.getBoundingClientRect();
+            const isNarrow = vw < 640;
+            // Perch near top-right corner of the card header so schematics, text & buttons stay unobstructed
+            const targetX = isNarrow
+                ? Math.min(vw - 48, r.right - 42)
+                : Math.min(vw - 62, Math.max(62, r.right - 52));
+            const targetY = Math.min(vh - 72, Math.max(106, r.top + 48));
+            return { x: targetX, y: targetY };
+        }
+
+        function pickDirection(dx, dy, hovering) {
+            if (hovering) {
+                if (dx < -30) return 'sw';
+                if (dx > 30) return 'se';
+                return 's';
+            }
+            const ang = Math.atan2(dy, dx); // -PI..PI, 0=east, PI/2=south
+            const deg = (ang * 180) / Math.PI;
+            if (deg >= -22.5 && deg < 22.5) return 'e';
+            if (deg >= 22.5 && deg < 67.5) return 'se';
+            if (deg >= 67.5 && deg < 112.5) return 's';
+            if (deg >= 112.5 && deg < 157.5) return 'sw';
+            if (deg >= 157.5 || deg < -157.5) return 'w';
+            if (deg >= -157.5 && deg < -112.5) return 'nw';
+            if (deg >= -112.5 && deg < -67.5) return 'n';
+            return 'ne';
+        }
+
+        function setVisitingHighlight(cardEl) {
+            document.querySelectorAll('#missions-grid .mission-card.is-mech-visiting').forEach((c) => {
+                if (c !== cardEl) c.classList.remove('is-mech-visiting');
+            });
+            if (cardEl) {
+                cardEl.classList.add('is-mech-visiting');
+                const code = cardEl.getAttribute('data-op-code') || '';
+                const title = cardEl.getAttribute('data-project-title') || '';
+                const slot = cardEl.getAttribute('data-robo-slot') || 'idle';
+                mechFlightState.scanningCode = code;
+                mechFlightState.scanningTitle = title;
+                setMissionRoboTarget({ slot, code, title });
+            } else {
+                mechFlightState.scanningCode = '';
+                mechFlightState.scanningTitle = '';
+                if (!hoverCard) setMissionRoboTarget({ slot: 'idle', code: '', title: '' });
+            }
+        }
+
+        function setLocation(nextLoc) {
+            if (mechFlightState.location === nextLoc) return;
+            mechFlightState.location = nextLoc;
+            notifyMechFlightChange();
+        }
+
+        function ensureOriginPosition() {
+            if (mechFlightState.location === 'hero') {
+                const a = getHeroAnchor();
+                x = Math.max(60, Math.min(vw - 60, a.x));
+                y = Math.max(84, Math.min(vh - 60, a.y));
+            } else if (mechFlightState.location === 'missions-hub') {
+                const a = getHubAnchor();
+                x = a.x;
+                y = a.y;
+            }
+        }
+
+        function startLoop() {
+            if (prefersReducedMotion || recruiterMode || document.hidden) return;
+            if (rafId !== null) return;
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function stopLoop(clearCanvas = true) {
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            if (clearCanvas) ctx.clearRect(0, 0, vw, vh);
+        }
+
+        function launchQueue(items, opts = {}) {
+            if (prefersReducedMotion || recruiterMode) return;
+            preloadAllMechDirections();
+            ensureOriginPosition();
+            queue = items.slice();
+            activeGoal = queue.shift() || null;
+            userInterruptedScroll = false;
+            mechFlightState.isTouring = Boolean(opts.isTouring);
+            setLocation('flying');
+            notifyMechFlightChange();
+            if (activeGoal && activeGoal.autoScroll && activeGoal.cardEl) {
+                scrollCardComfortably(activeGoal.cardEl);
+            }
+            startLoop();
+        }
+
+        function scrollCardComfortably(el) {
+            if (userInterruptedScroll || !el) return;
+            const r = el.getBoundingClientRect();
+            if (r.top < 110 || r.bottom > vh - 40) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function spawnThrusterParticles(cx, cy, dt, boosting) {
+            const count = boosting ? 2 : 1;
+            if (Math.random() > Math.min(1, dt * (boosting ? 36 : 18))) return;
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: cx + (Math.random() - 0.5) * 18,
+                    y: cy + 28 + Math.random() * 8,
+                    vx: (Math.random() - 0.5) * 24 - vx * 0.08,
+                    vy: 52 + Math.random() * 44,
+                    life: 0,
+                    maxLife: 0.34 + Math.random() * 0.22,
+                    size: boosting ? 4 : 3,
+                    hot: Math.random() < 0.55
+                });
+            }
+            if (particles.length > 48) particles.splice(0, particles.length - 48);
+        }
+
+        function drawAirborneMech(dt) {
+            ctx.clearRect(0, 0, vw, vh);
+            ctx.imageSmoothingEnabled = false;
+
+            const isNarrow = vw < 640;
+            const drawW = isNarrow ? 78 : 104;
+            const drawH = isNarrow ? 91 : 121;
+            const hoverBob = Math.round(Math.sin(flightTime * 7.5) * 3);
+            const mx = Math.round(x);
+            const my = Math.round(y + hoverBob);
+            const isHoverScanning = Boolean(activeGoal && activeGoal.kind === 'card' && activeGoal.arrived);
+
+            // 1. Update & render crisp pixel thruster exhaust smoke particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.life += dt;
+                if (p.life >= p.maxLife) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                const t = p.life / p.maxLife;
+                const s = Math.max(2, Math.round(p.size * (1 - t * 0.45)));
+                if (p.hot && t < 0.45) {
+                    ctx.fillStyle = t < 0.2 ? '#fef9c3' : '#f5b82e';
+                } else {
+                    ctx.fillStyle = nightMode
+                        ? `rgba(54, 173, 217, ${(1 - t) * 0.48})`
+                        : `rgba(194, 65, 12, ${(1 - t) * 0.42})`;
+                }
+                ctx.fillRect(Math.round(p.x), Math.round(p.y), s, s);
+            }
+
+            // 2. Downward cyan scanning cone when hovering over a mission card
+            if (isHoverScanning) {
+                const scanPulse = Math.floor(flightTime * 10) % 2 === 0;
+                ctx.fillStyle = nightMode
+                    ? (scanPulse ? 'rgba(54, 173, 217, 0.22)' : 'rgba(54, 173, 217, 0.14)')
+                    : 'rgba(229, 168, 35, 0.18)';
+                for (let sy = 0; sy < 34; sy += 4) {
+                    const hw = Math.round(12 + sy * 0.9);
+                    ctx.fillRect(mx - hw, my + Math.round(drawH * 0.34) + sy, hw * 2, 2);
+                }
+            }
+
+            // 3. Blazing twin pixel jetpack/foot thruster flames beneath Furnaceheart
+            const flick = Math.floor(flightTime * 16) % 3;
+            const flameH = (isHoverScanning ? 12 : 20) + flick * 4;
+            const footY = my + Math.round(drawH * 0.40);
+            [-14, 10].forEach((ox) => {
+                // Outer furnace orange / cyan plasma edge
+                ctx.fillStyle = nightMode ? '#36ADD9' : '#c2410c';
+                ctx.fillRect(mx + ox - 2, footY, 8, flameH);
+                // Mid molten amber core
+                ctx.fillStyle = '#f5b82e';
+                ctx.fillRect(mx + ox, footY, 4, Math.max(6, flameH - 4));
+                // Inner white-hot nozzle spark
+                ctx.fillStyle = '#fef9c3';
+                ctx.fillRect(mx + ox + 1, footY, 2, Math.max(4, flameH - 9));
+            });
+
+            // 4. Crisp Furnaceheart 8-direction pixel sprite (real asset, zero blur)
+            const animPrefix = isHoverScanning ? 'idle' : 'walk';
+            const sheet = getReadyMechSheet(`${animPrefix}-${facing}`, 'idle-s');
+            if (sheet) {
+                const frameIdx = Math.floor(flightTime * sheet.fps) % sheet.frames;
+                ctx.drawImage(
+                    sheet.img,
+                    frameIdx * MECH_FRAME_W, 0, MECH_FRAME_W, MECH_FRAME_H,
+                    Math.round(mx - drawW / 2), Math.round(my - drawH / 2),
+                    drawW, drawH
+                );
+            }
+
+            // 5. Compact tactical scan tag pill below Furnaceheart when inspecting a mission
+            if (isHoverScanning && mechFlightState.scanningCode) {
+                const label = `SCAN // ${mechFlightState.scanningCode}`;
+                const boxW = 92;
+                const boxH = 18;
+                const bx = Math.round(mx - boxW / 2);
+                const by = footY + flameH + 4;
+                ctx.fillStyle = '#000102';
+                ctx.fillRect(bx, by, boxW, boxH);
+                ctx.fillStyle = nightMode ? '#36ADD9' : '#e5a823';
+                ctx.fillRect(bx, by, boxW, 2);
+                ctx.fillRect(bx, by + boxH - 2, boxW, 2);
+                ctx.fillRect(bx, by, 2, boxH);
+                ctx.fillRect(bx + boxW - 2, by, 2, boxH);
+                ctx.font = '700 10px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = nightMode ? '#d6f7ff' : '#fef9c3';
+                ctx.fillText(label, mx, by + boxH / 2 + 0.5);
+            }
+        }
+
+        function tick(now) {
+            if (document.hidden || recruiterMode || prefersReducedMotion || !activeGoal) {
+                rafId = null;
+                return;
+            }
+            const dt = Math.min((now - lastTs) / 1000, 0.05);
+            lastTs = now;
+            flightTime += dt;
+
+            // Compute live screen destination for the active waypoint
+            let target;
+            if (activeGoal.kind === 'card' && activeGoal.cardEl && activeGoal.cardEl.style.display !== 'none') {
+                target = getCardPerch(activeGoal.cardEl);
+            } else if (activeGoal.kind === 'hero') {
+                target = getHeroAnchor();
+            } else {
+                target = getHubAnchor();
+            }
+
+            const dx = target.x - x;
+            const dy = target.y - y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist > 14) {
+                activeGoal.arrived = false;
+                const maxSpeed = activeGoal.kind === 'hero' ? 680 : 540;
+                const speed = Math.max(150, Math.min(maxSpeed, dist * 4.4));
+                vx = (dx / dist) * speed;
+                vy = (dy / dist) * speed;
+                x += vx * dt;
+                y += vy * dt;
+                facing = pickDirection(dx, dy, false);
+                spawnThrusterParticles(x, y, dt, true);
+            } else {
+                x += dx * Math.min(1, dt * 14);
+                y += dy * Math.min(1, dt * 14);
+                vx = 0;
+                vy = 0;
+                if (!activeGoal.arrived) {
+                    activeGoal.arrived = true;
+                    activeGoal.elapsedDwell = 0;
+                    if (activeGoal.kind === 'card' && activeGoal.cardEl) {
+                        const slug = activeGoal.cardEl.getAttribute('data-project-slug');
+                        if (slug) visitedSlugs.add(slug);
+                        setVisitingHighlight(activeGoal.cardEl);
+                        playConsoleSfx('lock');
+                    }
+                }
+                facing = pickDirection(0, 1, true);
+                spawnThrusterParticles(x, y, dt, false);
+
+                if (activeGoal.kind === 'hub') {
+                    setVisitingHighlight(null);
+                    activeGoal = null;
+                    queue = [];
+                    mechFlightState.isTouring = false;
+                    setLocation('missions-hub');
+                    stopLoop(true);
+                    return;
+                }
+                if (activeGoal.kind === 'hero') {
+                    setVisitingHighlight(null);
+                    activeGoal = null;
+                    queue = [];
+                    mechFlightState.isTouring = false;
+                    setLocation('hero');
+                    stopLoop(true);
+                    return;
+                }
+
+                // Hovering over a mission card (either finite tour dwell or indefinite hover lock)
+                if (activeGoal.dwell > 0) {
+                    activeGoal.elapsedDwell = (activeGoal.elapsedDwell || 0) + dt;
+                    if (activeGoal.elapsedDwell >= activeGoal.dwell) {
+                        setVisitingHighlight(null);
+                        activeGoal = queue.shift() || { kind: 'hub' };
+                        if (activeGoal.autoScroll && activeGoal.cardEl) {
+                            scrollCardComfortably(activeGoal.cardEl);
+                        }
+                        notifyMechFlightChange();
+                    }
+                }
+            }
+
+            drawAirborneMech(dt);
+            rafId = requestAnimationFrame(tick);
+        }
+
+        // Cancel auto-scroll gracefully if user manually scrolls during a guided tour
+        const onUserManualScroll = () => { userInterruptedScroll = true; };
+        window.addEventListener('wheel', onUserManualScroll, { passive: true });
+        window.addEventListener('touchstart', onUserManualScroll, { passive: true });
+
+        // Scroll-driven takeoff from Hero -> Missions, incremental mission visits as user scrolls, and return to Hero
+        let scrollCheckQueued = false;
+        function handleScrollSync() {
+            scrollCheckQueued = false;
+            if (prefersReducedMotion || recruiterMode) return;
+
+            const heroR = heroSec.getBoundingClientRect();
+            const missR = missionsSec.getBoundingClientRect();
+            const heroDominant = heroR.bottom > vh * 0.62 && heroR.top >= -120;
+            const inMissions = missR.top < vh * 0.78 && missR.bottom > 140;
+            const pastMissions = missR.bottom <= 140;
+
+            // User scrolled past 02 // MISSION LOGS down into Open Source / Armory / Comms -> dock cleanly
+            if (pastMissions) {
+                if (mechFlightState.location === 'flying' && !mechFlightState.isTouring) {
+                    setVisitingHighlight(null);
+                    activeGoal = null;
+                    queue = [];
+                    setLocation('missions-hub');
+                    stopLoop(true);
+                }
+                return;
+            }
+
+            // User scrolled back UP to Hero -> fly Furnaceheart smoothly back up to Hero bay
+            if (heroDominant && mechFlightState.location !== 'hero' && !mechFlightState.isTouring) {
+                hoverCard = null;
+                setVisitingHighlight(null);
+                launchQueue([{ kind: 'hero' }], { isTouring: false });
+                return;
+            }
+
+            // User scrolled DOWN into 02 // MISSION LOGS -> fly Furnaceheart immediately to visible unvisited missions!
+            if (inMissions && !mechFlightState.isTouring && !hoverCard) {
+                const cards = getVisibleMissionCards();
+                const newlyVisible = cards.filter((c) => {
+                    const slug = c.getAttribute('data-project-slug');
+                    if (visitedSlugs.has(slug)) return false;
+                    const r = c.getBoundingClientRect();
+                    return r.top < vh * 0.88 && r.bottom > 110;
+                });
+
+                // Redirect mid-flight if current target card scrolled away or mech was only returning to hub
+                let interruptible = mechFlightState.location !== 'flying' || !activeGoal || activeGoal.kind === 'hub';
+                if (!interruptible && activeGoal.kind === 'card' && activeGoal.cardEl) {
+                    const cr = activeGoal.cardEl.getBoundingClientRect();
+                    interruptible = cr.bottom < 120 || cr.top > vh - 60;
+                }
+
+                if (newlyVisible.length > 0 && interruptible) {
+                    hasDeployedToMissions = true;
+                    const steps = newlyVisible.map((cardEl) => ({
+                        kind: 'card',
+                        cardEl,
+                        dwell: 1.1,
+                        autoScroll: false
+                    }));
+                    steps.push({ kind: 'hub' });
+                    launchQueue(steps, { isTouring: false });
+                } else if (mechFlightState.location === 'hero') {
+                    hasDeployedToMissions = true;
+                    launchQueue([{ kind: 'hub' }], { isTouring: false });
+                }
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!scrollCheckQueued) {
+                scrollCheckQueued = true;
+                requestAnimationFrame(handleScrollSync);
+            }
+        }, { passive: true });
+
+        // Wire Hero "START MISSION ↓" CTA so clicking launches Furnaceheart down to Missions!
+        const startMissionBtn = document.getElementById('start-mission-cta');
+        if (startMissionBtn) {
+            startMissionBtn.addEventListener('click', () => {
+                if (prefersReducedMotion || recruiterMode) return;
+                visitedSlugs.clear();
+                setTimeout(() => {
+                    flightControls.flyDownFromHero();
+                }, 260);
+            });
+        }
+
+        // Public flight control hooks used by Center Hub button, Hover cards & Filter tabs
+        flightControls = {
+            startFullTour() {
+                const cards = getVisibleMissionCards();
+                if (!cards.length) return;
+                hoverCard = null;
+                visitedSlugs.clear();
+                const steps = cards.map((cardEl) => ({
+                    kind: 'card',
+                    cardEl,
+                    dwell: 1.35,
+                    autoScroll: true
+                }));
+                steps.push({ kind: 'hub' });
+                playConsoleSfx('confirm');
+                showToast(`FURNACEHEART LAUNCHED — TOURING ${cards.length} MISSIONS`);
+                launchQueue(steps, { isTouring: true });
+            },
+            stopAndDock() {
+                hoverCard = null;
+                mechFlightState.isTouring = false;
+                setVisitingHighlight(null);
+                if (mechFlightState.location === 'flying') {
+                    launchQueue([{ kind: 'hub' }], { isTouring: false });
+                } else {
+                    setLocation('missions-hub');
+                }
+                showToast('FURNACEHEART RETURNING TO CENTER BAY');
+            },
+            flyToCard(cardEl) {
+                if (!cardEl || mechFlightState.isTouring) return;
+                hoverCard = cardEl;
+                launchQueue([{ kind: 'card', cardEl, dwell: 0, autoScroll: false }], { isTouring: false });
+            },
+            returnToHub() {
+                hoverCard = null;
+                if (mechFlightState.isTouring) return;
+                if (mechFlightState.location === 'flying') {
+                    setVisitingHighlight(null);
+                    launchQueue([{ kind: 'hub' }], { isTouring: false });
+                }
+            },
+            flyDownFromHero() {
+                const cards = getVisibleMissionCards();
+                if (!cards.length) return;
+                const firstVisible = cards.filter((c) => {
+                    const r = c.getBoundingClientRect();
+                    return r.top < vh * 0.95 && r.bottom > 80;
+                });
+                const targets = firstVisible.length ? firstVisible : cards.slice(0, 2);
+                const steps = targets.map((cardEl) => ({
+                    kind: 'card',
+                    cardEl,
+                    dwell: 1.25,
+                    autoScroll: false
+                }));
+                steps.push({ kind: 'hub' });
+                launchQueue(steps, { isTouring: false });
+            },
+            onFilterChanged() {
+                visitedSlugs.clear();
+                hoverCard = null;
+                mechFlightState.isTouring = false;
+                setVisitingHighlight(null);
+                if (mechFlightState.location === 'flying') {
+                    launchQueue([{ kind: 'hub' }], { isTouring: false });
+                }
+            }
+        };
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopLoop(false);
+            else if (activeGoal && !recruiterMode && !prefersReducedMotion) startLoop();
+        });
+
+        onViewModeChange((isRecruiter) => {
+            if (isRecruiter) {
+                activeGoal = null;
+                queue = [];
+                mechFlightState.isTouring = false;
+                setVisitingHighlight(null);
+                stopLoop(true);
+            }
+        });
+
+        // If page opens directly at #missions, dock Furnaceheart in the middle bay immediately
+        const missRect = missionsSec.getBoundingClientRect();
+        if (missRect.top < vh * 0.65 && missRect.bottom > 120) {
+            hasDeployedToMissions = true;
+            setLocation('missions-hub');
+        }
     }
 
     function setupTouchdownMiniWave() {
@@ -2041,6 +3087,7 @@
                     card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
                 });
                 syncMissionGridSpan();
+                flightControls.onFilterChanged();
                 playConsoleSfx('lock');
             });
         });
@@ -2167,6 +3214,8 @@
         syncDossierLinks();
         renderRecruiterSummary();
         renderMissionsGrid();
+        initMissionRoboCanvas();
+        initFlyingMechMissionTour();
         setupTouchdownMiniWave();
         renderOpenSource();
         renderDossierAndArmory();

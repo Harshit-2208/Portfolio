@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night">
 
 <head>
     <meta charset="UTF-8" />
@@ -7,7 +7,7 @@
     <title>Harshit Kandpal — CS Student, AI Tools &amp; Open-Source Contributor</title>
     <meta name="description"
         content="Harshit Kandpal — First-year Computer Science student at Newton School of Technology (S140) building MCP agent security runtimes (CaMeLGuard), interactive LLM tools, 60 FPS browser physics simulations, and open-source contributions." />
-    <meta name="theme-color" content="#e9eef2" />
+    <meta name="theme-color" content="#121619" />
     <link rel="canonical" href="https://portfolio-harshit-2208.vercel.app/" />
 
     <!-- Open Graph / Social Sharing -->
@@ -63,6 +63,9 @@
     <!-- Subtle toggleable blueprint paper halftone grid overlay (disabled in Recruiter View & reduced motion) -->
     <div class="crt-overlay" aria-hidden="true"></div>
 
+    <!-- Full-viewport pixel flight layer for Furnaceheart moving/flying between Hero & Missions -->
+    <canvas id="flying-mech-canvas" class="flying-mech-canvas interactive-only" aria-hidden="true"></canvas>
+
     <!-- =========================================================================
          1. SOLID STICKY SPEC HUD TOP NAVIGATION BAR
          ========================================================================= -->
@@ -104,10 +107,10 @@
                     Recruiter view
                 </button>
 
-                <button id="theme-toggle-btn" type="button" aria-pressed="false"
-                    data-tooltip="Toggle Night Ops cyberpunk dark theme"
-                    aria-label="Toggle Night Ops dark theme"
-                    class="tac-btn tac-btn--steel tac-btn--icon hide-xs has-tip">
+                <button id="theme-toggle-btn" type="button" aria-pressed="true"
+                    data-tooltip="Switch between Night Ops (default) and Daylight Blueprint"
+                    aria-label="Toggle between Night Ops dark theme and Daylight theme"
+                    class="tac-btn tac-btn--steel tac-btn--night-active tac-btn--icon hide-xs has-tip">
                     <span id="theme-label">NIGHT<span class="hide-md"> OPS</span></span>
                 </button>
 
@@ -142,10 +145,10 @@
                 <a href="#comms" data-nav="comms" class="hud-nav-link">[05_COMMS]</a>
             </div>
             <div class="hud-mobile-toggles">
-                <button id="mobile-theme-btn" type="button" aria-pressed="false"
-                    aria-label="Toggle Night Ops dark theme"
-                    class="tac-btn tac-btn--steel tac-btn--sm">
-                    NIGHT OPS
+                <button id="mobile-theme-btn" type="button" aria-pressed="true"
+                    aria-label="Toggle between Night Ops dark theme and Daylight theme"
+                    class="tac-btn tac-btn--steel tac-btn--night-active tac-btn--sm">
+                    DAY OPS
                 </button>
                 <button id="mobile-grid-btn" type="button" aria-pressed="true"
                     aria-label="Toggle halftone paper grid overlay"
@@ -217,7 +220,7 @@
                     <div class="mech-bay">
                         <div class="mech-bay-bar">
                             <span>UNIT // FURNACEHEART MK-S140</span>
-                            <span id="mech-mode-label" style="color: var(--cobalt-dark);">FOB STANDBY</span>
+                            <span id="mech-mode-label" style="color: #ffd3ad;">NIGHT WATCH</span>
                         </div>
 
                         <div id="mech-stage-trigger" class="mech-stage-wrap" role="region" tabindex="0"
@@ -265,16 +268,16 @@
                         </div>
 
                         <p id="mech-stage-caption" class="mech-stage-caption interactive-only">
-                            Drag armored crawler or gunships &middot; &larr; / &rarr; maneuver &middot; click toggles march
+                            Drag or &larr; / &rarr; keys to patrol warfront &middot; click toggles march
                         </p>
 
-                        <span class="sr-only">Animated Furnaceheart heavy combat mech aboard a moveable armored rail-crawler platform with patrolling recon gunships and tactical schematic callouts.</span>
+                        <span class="sr-only">Animated Furnaceheart heavy combat mech aboard a moveable tactical warfront platform with interactive maneuver controls and schematic callouts.</span>
 
                         <div class="mech-deck-controls interactive-only" role="group" aria-label="Armored crawler and gunship controls">
-                            <button id="barge-left-btn" type="button" class="deck-ctrl-btn" aria-label="Move armored crawler left">&larr; RETREAT</button>
+                            <button id="barge-left-btn" type="button" class="deck-ctrl-btn" aria-label="Move mech left">&larr; RETREAT</button>
                             <button id="barge-march-btn" type="button" class="deck-ctrl-btn deck-ctrl-btn--accent" aria-pressed="false" aria-label="Toggle Furnaceheart march cycle">MARCH</button>
-                            <button id="barge-ships-btn" type="button" class="deck-ctrl-btn" aria-label="Reverse and boost recon gunships">AIR &rlarr;</button>
-                            <button id="barge-right-btn" type="button" class="deck-ctrl-btn" aria-label="Move armored crawler right">ADVANCE &rarr;</button>
+                            <button id="barge-ships-btn" type="button" class="deck-ctrl-btn" aria-label="Turn mech patrol direction">TURN &rlarr;</button>
+                            <button id="barge-right-btn" type="button" class="deck-ctrl-btn" aria-label="Move mech right">ADVANCE &rarr;</button>
                         </div>
 
                         <div class="mech-telemetry">
@@ -310,16 +313,16 @@
         </div>
 
         <!-- =========================================================================
-             3. PROJECTS SECTION — MISSION LOGS (Cream Paper + Vermilion Reticles)
+             3. PROJECTS SECTION — MISSION LOGS (Central Big Robo + Radial Projects)
              ========================================================================= -->
         <section id="missions" data-section="missions" class="section-block section-block--paper">
-            <div class="container">
+            <div class="container container--missions">
                 <div class="section-head section-head--row">
                     <div>
                         <span class="section-tag">02 // MISSION LOGS</span>
                         <h2 class="section-title font-pixel" style="margin-top: 12px;">DEPLOYED PROJECTS</h2>
                         <p class="section-sub" style="margin-top: 8px;">
-                            Each card highlights the engineering problem, what I built, and the outcome. Open any debrief for architecture notes and links.
+                            Furnaceheart deploys right into the center bay and flies to inspect every project around it. Hover any mission card or launch a full aerial tour.
                         </p>
                     </div>
 
@@ -330,7 +333,7 @@
                     </div>
                 </div>
 
-                <div id="missions-grid" class="missions-grid"></div>
+                <div id="missions-grid" class="missions-grid missions-grid--radial"></div>
             </div>
         </section>
 
