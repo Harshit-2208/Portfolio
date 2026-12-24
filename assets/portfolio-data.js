@@ -141,87 +141,87 @@
             {
                 slug: 'llm-playground',
                 title: 'LLM Playground — Groq API Console',
-                flagship: false,
-                category: 'ai-fullstack',
-                categoryLabel: 'AI & Groq API',
-                status: 'Live',
-                schematic: 'llm-playground',
-                summary: 'Browser-based LLM Playground and Groq API teaching console built for experimenting with prompts, model parameters, and fast inference responses.',
-                pbr: {
-                    problem: 'Students learning LLM APIs often face setup boilerplate before they can test prompts and parameters.',
-                    built: 'Browser-based Groq API teaching console with interactive prompt and parameter controls.',
-                    result: 'Live teaching console on Vercel for hands-on prompt experimentation.'
-                },
-                role: 'Sole developer — built the Groq API teaching console UI and deployed to Vercel.',
-                stack: ['HTML5', 'JavaScript', 'Groq API', 'Vercel'],
-                metrics: [],
-                problem: 'Students learning to call LLM APIs need a clean, transparent teaching console to test prompts and inspect API behavior without boilerplate.',
-                whatIBuilt: 'An interactive Groq API teaching console deployed on Vercel for live prompt experimentation.',
-                howIMeasured: '',
-                outcome: 'Live public teaching console on Vercel backed by an open GitHub repository.',
-                whatIdDoDifferently: '',
-                repoUrl: 'https://github.com/Harshit-2208/LLM-PLAYGROUND',
-                liveUrl: 'https://llm-playground-two-lime.vercel.app',
-                previewImage: null,
-                previewAlt: '',
-                interactiveDemo: null
+            flagship: false,
+            category: 'ai-fullstack',
+            categoryLabel: 'AI & Groq API',
+            status: 'Live',
+            schematic: 'llm-playground',
+            summary: 'Browser-based LLM Playground and Groq API teaching console built for experimenting with prompts, model parameters, and fast inference responses.',
+            pbr: {
+                problem: 'Students learning LLM APIs often face setup boilerplate before they can test prompts and parameters.',
+                built: 'Browser-based Groq API teaching console with interactive prompt and parameter controls.',
+                result: 'Live teaching console on Vercel for hands-on prompt experimentation.'
             },
-            {
-                slug: 'portfolio',
-                title: 'Personal Portfolio',
-                flagship: false,
-                category: 'web-sim',
-                categoryLabel: 'Web Craft',
-                status: 'Live',
-                schematic: 'portfolio',
-                summary: 'Industrial pixel-blueprint developer portfolio featuring a custom HTML5 Canvas mech harbor, Recruiter/HUD mode toggle, single-data-source rendering, and offline file:// support.',
-                pbr: {
-                    problem: 'Playful interactive portfolios often slow down recruiter scanning or break accessibility and offline use.',
-                    built: 'Zero-framework dual-mode site pairing an interactive Canvas hero with a fast plain Recruiter View.',
-                    result: 'Static HTML/CSS/JS site verified by automated Node tests and offline file:// loading.'
+            role: 'Sole developer — built the Groq API teaching console UI and deployed to Vercel.',
+            stack: ['HTML5', 'JavaScript', 'Groq API', 'Vercel'],
+            metrics: [],
+            problem: 'Students learning to call LLM APIs need a clean, transparent teaching console to test prompts and inspect API behavior without boilerplate.',
+            whatIBuilt: 'An interactive Groq API teaching console deployed on Vercel for live prompt experimentation.',
+            howIMeasured: '',
+            outcome: 'Live public teaching console on Vercel backed by an open GitHub repository.',
+            whatIdDoDifferently: '',
+            repoUrl: 'https://github.com/Harshit-2208/LLM-PLAYGROUND',
+            liveUrl: 'https://llm-playground-two-lime.vercel.app',
+            previewImage: null,
+            previewAlt: '',
+            interactiveDemo: null
+            },
+        {
+            slug: 'portfolio',
+            title: 'Personal Portfolio',
+            flagship: false,
+            category: 'web-sim',
+            categoryLabel: 'Web Craft',
+            status: 'Live',
+            schematic: 'portfolio',
+            summary: 'Industrial pixel-blueprint developer portfolio featuring a custom HTML5 Canvas mech harbor, Recruiter/HUD mode toggle, single-data-source rendering, and offline file:// support.',
+            pbr: {
+                problem: 'Playful interactive portfolios often slow down recruiter scanning or break accessibility and offline use.',
+                built: 'Zero-framework dual-mode site pairing an interactive Canvas hero with a fast plain Recruiter View.',
+                result: 'Static HTML/CSS/JS site verified by automated Node tests and offline file:// loading.'
                 },
-                role: 'Sole designer & engineer — Canvas scene, accessible UI, single-data-source architecture, and automated Node unit tests.',
-                stack: ['HTML5 Canvas', 'Vanilla JS', 'CSS', 'Node Test'],
-                metrics: [],
-                problem: 'Playful interactive portfolios often sacrifice recruiter scan speed, accessibility, and offline reliability.',
-                whatIBuilt: 'A dual-mode static site (Interactive blueprint HUD + text-first Recruiter view) powered by one data source, visibility-paused canvases, and keyboard-accessible dialogs.',
-                howIMeasured: 'Verified with automated Node unit tests, static placeholder checks, keyboard navigation, and multi-viewport visual audits.',
-                outcome: 'Zero-framework portfolio deployed on Vercel that also works directly from disk over file://.',
-                whatIdDoDifferently: '',
-                repoUrl: 'https://github.com/Harshit-2208/Portfolio',
-                liveUrl: 'https://portfolio-harshit-2208.vercel.app/',
-                previewImage: null,
-                previewAlt: '',
-                interactiveDemo: null
+            role: 'Sole designer & engineer — Canvas scene, accessible UI, single-data-source architecture, and automated Node unit tests.',
+            stack: ['HTML5 Canvas', 'Vanilla JS', 'CSS', 'Node Test'],
+            metrics: [],
+            problem: 'Playful interactive portfolios often sacrifice recruiter scan speed, accessibility, and offline reliability.',
+            whatIBuilt: 'A dual-mode static site (Interactive blueprint HUD + text-first Recruiter view) powered by one data source, visibility-paused canvases, and keyboard-accessible dialogs.',
+            howIMeasured: 'Verified with automated Node unit tests, static placeholder checks, keyboard navigation, and multi-viewport visual audits.',
+            outcome: 'Zero-framework portfolio deployed on Vercel that also works directly from disk over file://.',
+            whatIdDoDifferently: '',
+            repoUrl: 'https://github.com/Harshit-2208/Portfolio',
+            liveUrl: 'https://portfolio-harshit-2208.vercel.app/',
+            previewImage: null,
+            previewAlt: '',
+            interactiveDemo: null
             }
         ],
 
-        openSource: {
-            pullRequests: [
-                {
-                    repo: 'microsoft/playwright',
-                    repoUrl: 'https://github.com/microsoft/playwright',
-                    title: 'feat(cli): add --json output to trace commands and trace summary',
-                    items: [
-                        { label: 'PR #44428 ↗', url: 'https://github.com/microsoft/playwright/pull/44428', primary: true },
-                        { label: 'Issue #44396 ↗', url: 'https://github.com/microsoft/playwright/issues/44396', primary: false }
-                    ],
-                    summary: 'Added structured --json output to Playwright trace CLI commands so CI pipelines and scripts can parse trace summaries without scraping text.',
-                    status: '',
-                    date: ''
-                },
-                {
-                    repo: 'appwrite/appwrite',
-                    repoUrl: 'https://github.com/appwrite/appwrite',
-                    title: 'Pull Request #17037',
-                    items: [
-                        { label: 'PR #17037 ↗', url: 'https://github.com/appwrite/appwrite/pull/17037', primary: true }
-                    ],
-                    summary: 'Submitted Pull Request #17037 to appwrite/appwrite.',
-                    status: '',
-                    date: ''
-                }
-            ],
+    openSource: {
+        pullRequests: [
+            {
+                repo: 'microsoft/playwright',
+                repoUrl: 'https://github.com/microsoft/playwright',
+                title: 'feat(cli): add --json output to trace commands and trace summary',
+                items: [
+                    { label: 'PR #44428 ↗', url: 'https://github.com/microsoft/playwright/pull/44428', primary: true },
+                    { label: 'Issue #44396 ↗', url: 'https://github.com/microsoft/playwright/issues/44396', primary: false }
+                ],
+                summary: 'Added structured --json output to Playwright trace CLI commands so CI pipelines and scripts can parse trace summaries without scraping text.',
+                status: '',
+                date: ''
+            },
+            {
+                repo: 'appwrite/appwrite',
+                repoUrl: 'https://github.com/appwrite/appwrite',
+                title: 'Pull Request #17037',
+                items: [
+                    { label: 'PR #17037 ↗', url: 'https://github.com/appwrite/appwrite/pull/17037', primary: true }
+                ],
+                summary: 'Submitted Pull Request #17037 to appwrite/appwrite.',
+                status: '',
+                date: ''
+            }
+        ],
             triageAndIssues: [
                 {
                     repo: 'freeCodeCamp/freeCodeCamp',
@@ -269,48 +269,47 @@
                     date: ''
                 }
             ],
-            coursework: {
-                repo: 'nst-org/exercism-cpp',
+                coursework: {
+            repo: 'nst-org/exercism-cpp',
                 repoUrl: '',
-                branch: 'student/S140',
-                branchUrl: '',
-                visibilityNote: 'Fixed string literal pointer bugs & updated std::all_of guides',
-                tasks: ''
-            }
-        },
+                    branch: 'student/S140',
+                        branchUrl: '',
+                            visibilityNote: 'Fixed string literal pointer bugs & updated std::all_of guides',
+                                tasks: ''
+        }
+    },
 
-        skills: [
-            {
-                title: 'PRIMARY WEAPONS // CORE STACK',
-                accent: 'red',
-                items: [
-                    { name: 'Python', level: 'Daily use', usedIn: 'AYU backend, scikit-learn triage' },
-                    { name: 'HTML5 & CSS3', level: 'Daily use', usedIn: 'Portfolio, Touchdown Sim, Web Apps' },
-                    { name: 'HTML5 Canvas', level: 'Comfortable', usedIn: 'Touchdown Sim, Portfolio Hero' },
-                    { name: 'LLM & AI Tooling', level: 'Comfortable', usedIn: 'AYU (Gemini), LLM Pipeline Explorer, Groq API' }
-                ]
-            },
-            {
-                title: 'TARGETING SYSTEMS // CLOUD & TOOLS',
-                accent: 'cobalt',
-                items: [
-                    { name: 'Git & GitHub', level: 'Daily use', usedIn: 'Playwright, Appwrite, freeCodeCamp' },
-                    { name: 'Vercel', level: 'Daily use', usedIn: 'AYU, Touchdown Sim, LLM Tools, Portfolio' },
-                    { name: 'Linux CLI', level: 'Comfortable', usedIn: 'Playwright CLI, Git workflows, Node Test' },
-                    { name: 'Blender & Ollama', level: 'Comfortable', usedIn: '3D assets & local LLM experiments' }
-                ]
-            },
-            {
-                title: 'LEARNING // CURRENTLY STUDYING',
-                accent: 'amber',
-                items: [
-                    { name: 'Languages', level: 'Learning', detail: 'JavaScript, TypeScript, C++' },
-                    { name: 'Frameworks & Libraries', level: 'Learning', detail: 'React, FastAPI, Tailwind CSS, Three.js, Scikit-learn, Vite' },
-                    { name: 'Databases & Streaming', level: 'Learning', detail: 'PostgreSQL, Apache Kafka, OpenSearch (Aiven)' },
-                    { name: 'Build & Containers', level: 'Learning', detail: 'CMake, Docker' }
-                ]
-            }
-        ],
+    skills: [
+        {
+            title: 'PRIMARY WEAPONS // CORE STACK',
+            accent: 'red',
+            items: [
+                { name: 'Python', level: 'Daily use', usedIn: 'AYU backend, scikit-learn triage' },
+                { name: 'HTML5 Canvas', level: 'Comfortable', usedIn: 'Touchdown Sim, Portfolio Hero' },
+                { name: 'LLM & AI Tooling', level: 'Comfortable', usedIn: 'AYU (Gemini), LLM Pipeline Explorer, Groq API' }
+            ]
+        },
+        {
+            title: 'TARGETING SYSTEMS // CLOUD & TOOLS',
+            accent: 'cobalt',
+            items: [
+                { name: 'Git & GitHub', level: 'Daily use', usedIn: 'Playwright, Appwrite, freeCodeCamp' },
+                { name: 'Vercel', level: 'Daily use', usedIn: 'AYU, Touchdown Sim, LLM Tools, Portfolio' },
+                { name: 'Linux CLI', level: 'Comfortable', usedIn: 'Playwright CLI, Git workflows, Node Test' },
+                { name: 'Blender & Ollama', level: 'Comfortable', usedIn: '3D assets & local LLM experiments' }
+            ]
+        },
+        {
+            title: 'LEARNING // CURRENTLY STUDYING',
+            accent: 'amber',
+            items: [
+                { name: 'Languages', level: 'Learning', detail: 'JavaScript, TypeScript, C++, HTML5 & CSS3' },
+                { name: 'Frameworks & Libraries', level: 'Learning', detail: 'React, FastAPI, Tailwind CSS, Three.js, Scikit-learn, Vite' },
+                { name: 'Databases & Streaming', level: 'Learning', detail: 'PostgreSQL, Apache Kafka, OpenSearch (Aiven)' },
+                { name: 'Build & Containers', level: 'Learning', detail: 'CMake, Docker' }
+            ]
+        }
+    ],
 
         proof: [
             {
@@ -343,170 +342,170 @@
             }
         ],
 
-        aboutDraft: {
-            paragraphs: [
-                'I am a first-year Computer Science student at Newton School of Technology (cohort S140) focused on turning abstract systems concepts into interactive software people can inspect in a browser or run from the CLI.',
-                'Across projects like AYU (early health-risk decision support built for Argonyx\'26), a 60 FPS spacecraft spring-damper simulation, interactive LLM tools, and open-source contributions to Microsoft Playwright, Appwrite, freeCodeCamp, and scikit-learn, I prioritize clear reproduction steps, careful engineering fundamentals, and shipping code that holds up under real edge cases.'
-            ]
-        },
+            aboutDraft: {
+        paragraphs: [
+            'I am a first-year Computer Science student at Newton School of Technology (cohort S140) focused on turning abstract systems concepts into interactive software people can inspect in a browser or run from the CLI.',
+            'Across projects like AYU (early health-risk decision support built for Argonyx\'26), a 60 FPS spacecraft spring-damper simulation, interactive LLM tools, and open-source contributions to Microsoft Playwright, Appwrite, freeCodeCamp, and scikit-learn, I prioritize clear reproduction steps, careful engineering fundamentals, and shipping code that holds up under real edge cases.'
+        ]
+    },
 
-        lancerFrame: {
-            header: "PILOT FRAME // DEATH'S HEAD",
+    lancerFrame: {
+        header: "PILOT FRAME // DEATH'S HEAD",
             manufacturer: 'SSC',
-            tagline: 'Long-range precision, rapid iteration, careful execution.',
-            // Original ~30-word paraphrase strictly within allowed high-level facts
-            paraphrase: 'A Smith-Shimano (SSC) military frame from the BELLA CIAO line, built for long-range precision with minimal collateral damage—fast and stable, yet fragile, equipped with the Precognitive Targeting core system.',
-            compconUrl: 'https://compcon.app/link/Lancer%20Core%20Book/frame/mf_deaths_head',
-            tributeNote: 'Lancer fan tribute',
-            metaphorDisclaimer: 'Loadout flavor — playful metaphor, not a skill rating.',
-            // TODO: Optional path to your own original pixel-art graphic (never official Lancer art).
-            // Leave empty to use the neutral abstract 16x16 targeting-reticle SVG placeholder.
-            artUrl: '',
-            artAlt: 'Abstract pixel targeting reticle emblem',
-            // TODO: Customize these three metaphor descriptions in your own words before enabling.
-            howIWork: [
-                { label: 'Precision', levelText: 'High', pct: 86, note: 'Testing and clear repro steps', tone: 'cobalt' },
-                { label: 'Speed', levelText: 'Fast', pct: 80, note: 'Shipping iterations quickly', tone: 'amber' },
-                { label: 'Durability', levelText: 'Growing', pct: 46, note: 'Still growing: learning', tone: 'red' }
-            ],
-            coreSystem: 'CORE: PRECOGNITIVE TARGETING',
-            // TODO: Add your own personal engineering habit line (e.g., "I trace the bug before I touch the code").
-            // Left empty until you supply your exact wording so nothing is invented.
-            coreHabit: ''
-        }
-    };
-
-    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    function getStatusBadgeClass(status) {
-        const s = String(status || '').trim().toLowerCase();
-        if (s === 'merged') return 'badge-merged';
-        if (s === 'open') return 'badge-open';
-        if (s === 'closed') return 'badge-closed';
-        return 'badge-reviewed';
+                tagline: 'Long-range precision, rapid iteration, careful execution.',
+                    // Original ~30-word paraphrase strictly within allowed high-level facts
+                    paraphrase: 'A Smith-Shimano (SSC) military frame from the BELLA CIAO line, built for long-range precision with minimal collateral damage—fast and stable, yet fragile, equipped with the Precognitive Targeting core system.',
+                        compconUrl: 'https://compcon.app/link/Lancer%20Core%20Book/frame/mf_deaths_head',
+                            tributeNote: 'Lancer fan tribute',
+                                metaphorDisclaimer: 'Loadout flavor — playful metaphor, not a skill rating.',
+                                    // TODO: Optional path to your own original pixel-art graphic (never official Lancer art).
+                                    // Leave empty to use the neutral abstract 16x16 targeting-reticle SVG placeholder.
+                                    artUrl: '',
+                                        artAlt: 'Abstract pixel targeting reticle emblem',
+                                            // TODO: Customize these three metaphor descriptions in your own words before enabling.
+                                            howIWork: [
+                                                { label: 'Precision', levelText: 'High', pct: 86, note: 'Testing and clear repro steps', tone: 'cobalt' },
+                                                { label: 'Speed', levelText: 'Fast', pct: 80, note: 'Shipping iterations quickly', tone: 'amber' },
+                                                { label: 'Durability', levelText: 'Growing', pct: 46, note: 'Still growing: learning', tone: 'red' }
+                                            ],
+                                                coreSystem: 'CORE: PRECOGNITIVE TARGETING',
+                                                    // TODO: Add your own personal engineering habit line (e.g., "I trace the bug before I touch the code").
+                                                    // Left empty until you supply your exact wording so nothing is invented.
+                                                    coreHabit: ''
     }
+};
 
-    function countMergedPRs(ossData) {
-        if (!ossData || !Array.isArray(ossData.pullRequests)) return 0;
-        return ossData.pullRequests.filter(
-            (pr) => !pr.hidden && String(pr.status || '').trim().toLowerCase() === 'merged'
-        ).length;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function getStatusBadgeClass(status) {
+    const s = String(status || '').trim().toLowerCase();
+    if (s === 'merged') return 'badge-merged';
+    if (s === 'open') return 'badge-open';
+    if (s === 'closed') return 'badge-closed';
+    return 'badge-reviewed';
+}
+
+function countMergedPRs(ossData) {
+    if (!ossData || !Array.isArray(ossData.pullRequests)) return 0;
+    return ossData.pullRequests.filter(
+        (pr) => !pr.hidden && String(pr.status || '').trim().toLowerCase() === 'merged'
+    ).length;
+}
+
+function getOssHeadlineStats(ossData) {
+    const mergedCount = countMergedPRs(ossData);
+    const visiblePrs = (ossData && Array.isArray(ossData.pullRequests))
+        ? ossData.pullRequests.filter((r) => !r.hidden)
+        : [];
+    const visibleTriage = (ossData && Array.isArray(ossData.triageAndIssues))
+        ? ossData.triageAndIssues.filter((r) => !r.hidden)
+        : [];
+    const repoSet = new Set();
+    visiblePrs.forEach((r) => { if (r.repo) repoSet.add(r.repo); });
+    visibleTriage.forEach((r) => { if (r.repo) repoSet.add(r.repo); });
+    if (ossData && ossData.coursework && ossData.coursework.repo) {
+        repoSet.add(ossData.coursework.repo);
     }
-
-    function getOssHeadlineStats(ossData) {
-        const mergedCount = countMergedPRs(ossData);
-        const visiblePrs = (ossData && Array.isArray(ossData.pullRequests))
-            ? ossData.pullRequests.filter((r) => !r.hidden)
-            : [];
-        const visibleTriage = (ossData && Array.isArray(ossData.triageAndIssues))
-            ? ossData.triageAndIssues.filter((r) => !r.hidden)
-            : [];
-        const repoSet = new Set();
-        visiblePrs.forEach((r) => { if (r.repo) repoSet.add(r.repo); });
-        visibleTriage.forEach((r) => { if (r.repo) repoSet.add(r.repo); });
-        if (ossData && ossData.coursework && ossData.coursework.repo) {
-            repoSet.add(ossData.coursework.repo);
-        }
-        const repoCount = repoSet.size;
-        const itemCount = visiblePrs.length + visibleTriage.length;
-        if (mergedCount > 0) {
-            return {
-                mergedCount,
-                repoCount,
-                itemCount,
-                heroValue: String(mergedCount),
-                heroLabel: mergedCount === 1 ? 'MERGED PR' : 'MERGED PRS',
-                badgeText: `${mergedCount} MERGED PR${mergedCount === 1 ? '' : 'S'}`
-            };
-        }
+    const repoCount = repoSet.size;
+    const itemCount = visiblePrs.length + visibleTriage.length;
+    if (mergedCount > 0) {
         return {
-            mergedCount: 0,
+            mergedCount,
             repoCount,
             itemCount,
-            heroValue: `${repoCount} REPOS`,
-            heroLabel: 'OPEN-SOURCE WORK',
-            badgeText: `PRS & ISSUES ACROSS ${repoCount} REPOS`
+            heroValue: String(mergedCount),
+            heroLabel: mergedCount === 1 ? 'MERGED PR' : 'MERGED PRS',
+            badgeText: `${mergedCount} MERGED PR${mergedCount === 1 ? '' : 'S'}`
         };
     }
+    return {
+        mergedCount: 0,
+        repoCount,
+        itemCount,
+        heroValue: `${repoCount} REPOS`,
+        heroLabel: 'OPEN-SOURCE WORK',
+        badgeText: `PRS & ISSUES ACROSS ${repoCount} REPOS`
+    };
+}
 
-    function validateContactForm(input) {
-        const name = String((input && input.name) || '').trim();
-        const email = String((input && input.email) || '').trim();
-        const message = String((input && input.message) || '').trim();
-        const errors = {};
-        if (name.length < 2) errors.name = 'Please enter your name (at least 2 characters).';
-        if (!EMAIL_REGEX.test(email)) errors.email = 'Please enter a valid email address.';
-        if (message.length < 5) errors.message = 'Please add a short message before sending.';
-        return {
-            valid: Object.keys(errors).length === 0,
-            errors
-        };
+function validateContactForm(input) {
+    const name = String((input && input.name) || '').trim();
+    const email = String((input && input.email) || '').trim();
+    const message = String((input && input.message) || '').trim();
+    const errors = {};
+    if (name.length < 2) errors.name = 'Please enter your name (at least 2 characters).';
+    if (!EMAIL_REGEX.test(email)) errors.email = 'Please enter a valid email address.';
+    if (message.length < 5) errors.message = 'Please add a short message before sending.';
+    return {
+        valid: Object.keys(errors).length === 0,
+        errors
+    };
+}
+
+function validatePortfolioData(data) {
+    const issues = [];
+    if (!data || typeof data !== 'object') {
+        return { valid: false, issues: ['Portfolio data must be an object.'] };
     }
-
-    function validatePortfolioData(data) {
-        const issues = [];
-        if (!data || typeof data !== 'object') {
-            return { valid: false, issues: ['Portfolio data must be an object.'] };
-        }
-        if (!data.owner || !data.owner.name || !data.owner.email) {
-            issues.push('owner.name and owner.email are required.');
-        }
-        if (!Array.isArray(data.projects) || data.projects.length === 0) {
-            issues.push('projects must be a non-empty array.');
-        } else {
-            const slugs = new Set();
-            const requiredFields = ['slug', 'title', 'summary', 'role', 'stack', 'problem', 'whatIBuilt', 'outcome'];
-            data.projects.forEach((p, idx) => {
-                requiredFields.forEach((field) => {
-                    if (!p[field] || (Array.isArray(p[field]) && p[field].length === 0)) {
-                        issues.push(`projects[${idx}] (${p.slug || 'unknown'}) missing ${field}`);
-                    }
-                });
-                if (p.slug) {
-                    if (slugs.has(p.slug)) issues.push(`Duplicate project slug: ${p.slug}`);
-                    slugs.add(p.slug);
+    if (!data.owner || !data.owner.name || !data.owner.email) {
+        issues.push('owner.name and owner.email are required.');
+    }
+    if (!Array.isArray(data.projects) || data.projects.length === 0) {
+        issues.push('projects must be a non-empty array.');
+    } else {
+        const slugs = new Set();
+        const requiredFields = ['slug', 'title', 'summary', 'role', 'stack', 'problem', 'whatIBuilt', 'outcome'];
+        data.projects.forEach((p, idx) => {
+            requiredFields.forEach((field) => {
+                if (!p[field] || (Array.isArray(p[field]) && p[field].length === 0)) {
+                    issues.push(`projects[${idx}] (${p.slug || 'unknown'}) missing ${field}`);
                 }
             });
-        }
-        if (!data.openSource || !Array.isArray(data.openSource.pullRequests)) {
-            issues.push('openSource.pullRequests must be an array.');
-        }
-        return { valid: issues.length === 0, issues };
+            if (p.slug) {
+                if (slugs.has(p.slug)) issues.push(`Duplicate project slug: ${p.slug}`);
+                slugs.add(p.slug);
+            }
+        });
     }
-
-    function shouldDefaultToRecruiterView(env) {
-        const prefersReducedMotion = Boolean(env && env.prefersReducedMotion);
-        const viewportWidth = typeof (env && env.viewportWidth) === 'number' ? env.viewportWidth : 1440;
-        return prefersReducedMotion || viewportWidth < 640;
+    if (!data.openSource || !Array.isArray(data.openSource.pullRequests)) {
+        issues.push('openSource.pullRequests must be an array.');
     }
+    return { valid: issues.length === 0, issues };
+}
 
-    function buildPersonJsonLd(owner) {
-        const cleanSite = String((owner && owner.siteUrl) || '').replace(/\/+$/, '');
-        return {
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: owner.name,
-            jobTitle: owner.role,
-            url: `${cleanSite}/`,
-            alumniOf: {
-                '@type': 'CollegeOrUniversity',
-                name: owner.university
-            },
-            sameAs: [owner.github, owner.linkedin].filter(Boolean)
-        };
-    }
+function shouldDefaultToRecruiterView(env) {
+    const prefersReducedMotion = Boolean(env && env.prefersReducedMotion);
+    const viewportWidth = typeof (env && env.viewportWidth) === 'number' ? env.viewportWidth : 1440;
+    return prefersReducedMotion || viewportWidth < 640;
+}
 
+function buildPersonJsonLd(owner) {
+    const cleanSite = String((owner && owner.siteUrl) || '').replace(/\/+$/, '');
     return {
-        LANCER_CARD_ENABLED,
-        LANCER_ATTRIBUTION,
-        PORTFOLIO_DATA,
-        EMAIL_REGEX,
-        getStatusBadgeClass,
-        countMergedPRs,
-        getOssHeadlineStats,
-        validateContactForm,
-        validatePortfolioData,
-        shouldDefaultToRecruiterView,
-        buildPersonJsonLd
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: owner.name,
+        jobTitle: owner.role,
+        url: `${cleanSite}/`,
+        alumniOf: {
+            '@type': 'CollegeOrUniversity',
+            name: owner.university
+        },
+        sameAs: [owner.github, owner.linkedin].filter(Boolean)
     };
+}
+
+return {
+    LANCER_CARD_ENABLED,
+    LANCER_ATTRIBUTION,
+    PORTFOLIO_DATA,
+    EMAIL_REGEX,
+    getStatusBadgeClass,
+    countMergedPRs,
+    getOssHeadlineStats,
+    validateContactForm,
+    validatePortfolioData,
+    shouldDefaultToRecruiterView,
+    buildPersonJsonLd
+};
 }));
